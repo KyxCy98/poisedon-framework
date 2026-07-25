@@ -1,0 +1,12 @@
+name: xclip
+description: Clipboard management tool for X11
+author: xclip
+category: utility
+tools:
+- xclip
+install:
+  apt: apt install -y xclip
+default_cmd: echo {target} | xclip -selection clipboard
+commands:
+  paste: xclip -selection clipboard -o
+  primary: echo {target} | xclip -selection primary

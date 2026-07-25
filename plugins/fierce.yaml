@@ -1,0 +1,12 @@
+name: fierce
+description: DNS reconnaissance and subdomain enumeration
+author: mschwager
+category: recon
+tools:
+- fierce
+install:
+  pip: pip install fierce
+default_cmd: fierce --domain {target}
+commands:
+  dns: fierce --domain {target} --dns-servers 8.8.8.8
+  wordlist: fierce --domain {target} --wordlist /usr/share/wordlists/dns.txt

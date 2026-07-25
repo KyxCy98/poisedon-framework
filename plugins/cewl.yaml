@@ -1,0 +1,14 @@
+name: cewl
+description: Custom wordlist generator from website content
+author: digininja
+category: password
+tools:
+- cewl
+install:
+  apt: apt install -y cewl
+  brew: brew install cewl
+default_cmd: cewl -d 2 -m 5 {target} -w {output}
+commands:
+  deep: cewl -d 5 -m 5 {target} -w {output}
+  email: cewl -e --email_file {output} {target}
+  auth: cewl -u user -p password {target} -w {output}

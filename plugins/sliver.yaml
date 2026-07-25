@@ -1,0 +1,12 @@
+name: sliver
+description: Adversary emulation framework
+author: bishopfox
+category: c2
+tools:
+- sliver-server
+install:
+  brew: brew install sliver
+default_cmd: sliver-server
+commands:
+  client: sliver-client
+  operator: sliver-client operator --server {target} -o {output}

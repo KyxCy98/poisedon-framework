@@ -1,0 +1,10 @@
+name: dnsgen
+description: DNS wordlist generator from existing domains
+author: ProjectAnte
+category: recon
+default_cmd: dnsgen {target} -w {output}
+commands: {}
+tools:
+- dnsgen
+install:
+  pip: pip install dnsgen

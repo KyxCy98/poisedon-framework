@@ -1,0 +1,17 @@
+name: bettercap
+description: MITM and network attack framework
+author: bettercap
+category: exploit
+default_cmd: bettercap -eval 'net.probe on; sleep 5; net.show; exit'
+commands:
+  arp: bettercap -eval 'set arp.spoof.targets {target}; arp.spoof on; exit'
+  sniff: bettercap -eval 'net.sniff on {target}; exit'
+  http: bettercap -eval 'set http.proxy.script /path/to/script.js; http.proxy on;
+    exit'
+  caplets: bettercap -eval 'caplets.show; exit'
+tools:
+- bettercap
+install:
+  apt: apt install -y bettercap
+  go: go install github.com/bettercap/bettercap@latest
+  brew: brew install bettercap

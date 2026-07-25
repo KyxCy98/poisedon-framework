@@ -1,0 +1,13 @@
+name: chisel
+description: Fast TCP/UDP tunnel over HTTP
+author: jpillora
+category: exploit
+tools:
+- chisel
+install:
+  go: go install github.com/jpillora/chisel@latest
+default_cmd: chisel client {target}:8080 R:8888:localhost:80
+commands:
+  server: chisel server --port 8080 --reverse
+  socks: chisel client {target}:8080 R:1080:socks
+  forward: chisel client {target}:8080 R:{extra}:localhost:22

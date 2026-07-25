@@ -1,0 +1,16 @@
+name: gf
+description: Pattern matching for grep-like output
+author: tomnomnom
+category: web
+tools:
+- gf
+install:
+  go: go install github.com/tomnomnom/gf@latest
+default_cmd: cat {target} | gf xss
+commands:
+  xss: cat {target} | gf xss
+  sqli: cat {target} | gf sqli
+  ssrf: cat {target} | gf ssrf
+  rce: cat {target} | gf rce
+  debug: cat {target} | gf debug-pages
+  urls: cat {target} | gf urls

@@ -1,0 +1,12 @@
+name: httprobe
+description: Probe for working HTTP/HTTPS servers
+author: tomnomnom
+category: web
+default_cmd: echo {target} | httprobe
+commands:
+  prefer: echo {target} | httprobe --prefer-https
+  timeout: echo {target} | httprobe -t 5000
+tools:
+- httprobe
+install:
+  go: go install github.com/tomnomnom/httprobe@latest

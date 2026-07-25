@@ -1,0 +1,11 @@
+name: wappalyzer
+description: Website technology stack detection
+author: aliasio
+category: web
+tools:
+- wappalyzer
+install:
+  npm: npm install -g wappalyzer
+default_cmd: wappalyzer {target} -o {output}
+commands:
+  json: wappalyzer {target} -f json -o {output}

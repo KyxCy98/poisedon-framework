@@ -1,0 +1,16 @@
+name: docker-compose
+description: Multi-container Docker application management
+author: docker
+category: container
+tools:
+- docker-compose
+install:
+  apt: apt install -y docker-compose
+  brew: brew install docker-compose
+default_cmd: docker-compose -f {target} up -d
+commands:
+  down: docker-compose -f {target} down
+  ps: docker-compose -f {target} ps
+  logs: docker-compose -f {target} logs -f
+  build: docker-compose -f {target} build
+  restart: docker-compose -f {target} restart

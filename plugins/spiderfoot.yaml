@@ -1,0 +1,12 @@
+name: spiderfoot
+description: OSINT automation and reconnaissance
+author: smicallef
+category: osint
+tools:
+- spiderfoot
+install:
+  pip: pip install spiderfoot
+default_cmd: spiderfoot -s {target} -o {output}
+commands:
+  server: spiderfoot -l 127.0.0.1:5001
+  cli: spiderfoot -s {target} -t all -o {output}

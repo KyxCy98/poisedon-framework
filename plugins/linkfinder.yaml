@@ -1,0 +1,13 @@
+name: linkfinder
+description: JavaScript endpoint and parameter extractor
+author: dark-warlord14
+category: web
+default_cmd: python3 linkfinder.py -i {target} -o {output}
+commands:
+  cli: python3 linkfinder.py -i {target} -o cli
+tools:
+- python3
+- linkfinder.py
+install:
+  git: git clone https://github.com/dark-warlord14/LinkFinder.git /opt/LinkFinder
+    && pip install -r /opt/LinkFinder/requirements.txt

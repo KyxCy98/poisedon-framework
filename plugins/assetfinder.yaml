@@ -1,0 +1,11 @@
+name: assetfinder
+description: Find related domains and subdomains
+author: tomnomnom
+category: recon
+default_cmd: assetfinder --subs-only {target}
+commands: {}
+tools:
+- assetfinder
+install:
+  go: go install github.com/tomnomnom/assetfinder@latest
+  brew: brew install assetfinder

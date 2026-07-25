@@ -1,0 +1,13 @@
+name: psql
+description: PostgreSQL database client
+author: postgresql
+category: database
+tools:
+- psql
+install:
+  apt: apt install -y postgresql-client
+default_cmd: psql -h {target} -U postgres -d {extra}
+commands:
+  enum: psql -h {target} -U postgres -c '\l'
+  dump: pg_dump -h {target} -U postgres -d {extra} -f {output}
+  query: psql -h {target} -U postgres -c '{extra}'

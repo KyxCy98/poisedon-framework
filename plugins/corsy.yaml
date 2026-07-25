@@ -1,0 +1,10 @@
+name: corsy
+description: CORS misconfiguration vulnerability scanner
+author: s0md3v
+category: web
+tools:
+- corsy
+install:
+  pip: pip install corsy
+default_cmd: corsy -u {target} -o {output}
+commands: {}

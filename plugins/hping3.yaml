@@ -1,0 +1,15 @@
+name: hping3
+description: TCP/IP packet crafting and testing tool
+author: antirez
+category: network
+tools:
+- hping3
+install:
+  apt: apt install -y hping3
+default_cmd: hping3 -S -p 80 {target}
+commands:
+  scan: hping3 -S --scan 1-1000 {target}
+  syn: hping3 -S -p {extra} {target}
+  ack: hping3 -A -p {extra} {target}
+  udp: hping3 -2 -p {extra} {target}
+  flood: hping3 --flood -S -p {extra} {target}

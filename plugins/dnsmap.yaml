@@ -1,0 +1,12 @@
+name: dnsmap
+description: DNS mapping and subdomain brute-forcer
+author: makefu
+category: recon
+tools:
+- dnsmap
+install:
+  apt: apt install -y dnsmap
+default_cmd: dnsmap {target} -o {output}
+commands:
+  wordlist: dnsmap {target} -w /usr/share/wordlists/dns.txt -o {output}
+  results: dnsmap {target} -r {output}

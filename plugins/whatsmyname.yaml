@@ -1,0 +1,10 @@
+name: whatsmyname
+description: Username enumeration across websites
+author: webbreacher
+category: osint
+tools:
+- whatsmyname
+install:
+  pip: pip install whatsmyname
+default_cmd: whatsmyname -u {target} -o {output}
+commands: {}

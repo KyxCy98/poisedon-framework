@@ -1,0 +1,10 @@
+name: bully
+description: WPS brute-force attack implementation
+author: aanarchyy
+category: wireless
+tools:
+- bully
+install:
+  apt: apt install -y bully
+default_cmd: sudo bully -b {target} -c {extra} -S
+commands: {}

@@ -1,0 +1,14 @@
+name: katana
+description: Fast web crawler and spider
+author: projectdiscovery
+category: web
+default_cmd: katana -u {target} -o {output}
+commands:
+  full: katana -u {target} -d 3 -o {output}
+  js: katana -u {target} -js-crawl -o {output}
+  known: katana -u {target} -known-files all -o {output}
+tools:
+- katana
+install:
+  go: go install -v github.com/projectdiscovery/katana/cmd/katana@latest
+  brew: brew install katana

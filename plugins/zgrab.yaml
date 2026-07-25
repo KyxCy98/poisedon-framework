@@ -1,0 +1,16 @@
+name: zgrab
+description: Application layer protocol scanner
+author: zmap
+category: scanning
+default_cmd: zgrab2 http -t {target} -o {output}
+commands:
+  https: zgrab2 tls -t {target}:443 -o {output}
+  ssh: zgrab2 ssh -t {target}:22 -o {output}
+  smtp: zgrab2 smtp -t {target}:25 -o {output}
+  ftp: zgrab2 ftp -t {target}:21 -o {output}
+  all: zgrab2 multiple -c 'http -p 80' -c 'tls -p 443' -t {target} -o {output}
+tools:
+- zgrab2
+install:
+  go: go install github.com/zmap/zgrab2@latest
+  brew: brew install zgrab2

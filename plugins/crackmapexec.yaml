@@ -1,0 +1,16 @@
+name: crackmapexec
+description: Swiss army knife for Windows post-exploitation
+author: byt3bl33d3r
+category: exploit
+default_cmd: crackmapexec smb {target}
+commands:
+  winrm: crackmapexec winrm {target}
+  rdp: crackmapexec rdp {target}
+  ssh: crackmapexec ssh {target}
+  mssql: crackmapexec mssql {target}
+  passpol: crackmapexec smb {target} --pass-pol
+tools:
+- crackmapexec
+install:
+  pip: pip install crackmapexec
+  brew: brew install crackmapexec

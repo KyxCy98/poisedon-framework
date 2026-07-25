@@ -1,0 +1,14 @@
+name: aircrack-ng
+description: Wireless network security assessment suite
+author: aircrack-ng
+category: wireless
+default_cmd: sudo airodump-ng {target}
+commands:
+  capture: sudo airodump-ng -w {output} {target}
+  crack: aircrack-ng -w /usr/share/wordlists/rockyou.txt {target}
+  deauth: sudo aireplay-ng -0 5 -a {target} {extra}
+tools:
+- aircrack-ng
+install:
+  apt: apt install -y aircrack-ng
+  brew: brew install aircrack-ng

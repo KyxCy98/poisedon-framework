@@ -1,0 +1,14 @@
+name: arjun
+description: HTTP parameter discovery suite
+author: s0md3v
+category: web
+default_cmd: arjun -u {target} -o {output}
+commands:
+  stable: arjun -u {target} --stable -o {output}
+  get: arjun -u {target} -m GET -o {output}
+  json: arjun -u {target} --headers -o {output}
+tools:
+- arjun
+install:
+  pip: pip install arjun
+  brew: brew install arjun

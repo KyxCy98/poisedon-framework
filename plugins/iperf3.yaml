@@ -1,0 +1,14 @@
+name: iperf3
+description: Network bandwidth measurement tool
+author: esnet
+category: network
+default_cmd: iperf3 -c {target} -p {extra}
+commands:
+  server: iperf3 -s -p {extra}
+  udp: iperf3 -c {target} -u -b 100M
+  reverse: iperf3 -c {target} -R
+tools:
+- iperf3
+install:
+  apt: apt install -y iperf3
+  brew: brew install iperf3

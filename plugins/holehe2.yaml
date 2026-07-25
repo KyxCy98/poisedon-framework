@@ -1,0 +1,11 @@
+name: holehe2
+description: Check if email is used on different services
+author: megadose
+category: osint
+tools:
+- holehe
+install:
+  pip: pip install holehe
+default_cmd: holehe {target}
+commands:
+  only: holehe {target} --only-used

@@ -1,0 +1,12 @@
+name: ligolo
+description: Tunneling and reverse proxy for pentesting
+author: sysdream
+category: exploit
+tools:
+- ligolo
+install:
+  go: go install github.com/sysdream/ligolo@latest
+default_cmd: ligolo -connect {target}:5555
+commands:
+  relay: ligolo -relay -bind 0.0.0.0:5555
+  socks: ligolo -connect {target}:5555 -socks

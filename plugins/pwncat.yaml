@@ -1,0 +1,12 @@
+name: pwncat
+description: Reverse shell and post-exploitation tool
+author: calebstewart
+category: exploit
+tools:
+- pwncat
+install:
+  pip: pip install pwncat-cs
+default_cmd: pwncat-cs -lp 4444
+commands:
+  connect: pwncat-cs {target} 4444
+  listen: pwncat-cs -lp {extra}

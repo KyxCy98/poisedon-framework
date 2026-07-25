@@ -1,0 +1,12 @@
+name: kube-hunter
+description: Kubernetes security assessment tool
+author: aquasecurity
+category: cloud
+tools:
+- kube-hunter
+install:
+  pip: pip install kube-hunter
+default_cmd: kube-hunter --remote {target} -o {output}
+commands:
+  cidr: kube-hunter --cidr {target} -o {output}
+  quick: kube-hunter --quick -o {output}

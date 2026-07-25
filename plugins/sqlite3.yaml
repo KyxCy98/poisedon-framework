@@ -1,0 +1,14 @@
+name: sqlite3
+description: SQLite database CLI client
+author: sqlite
+category: database
+tools:
+- sqlite3
+install:
+  apt: apt install -y sqlite3
+default_cmd: sqlite3 {target} '.tables'
+commands:
+  dump: sqlite3 {target} '.dump' > {output}
+  tables: sqlite3 {target} '.tables'
+  schema: sqlite3 {target} '.schema'
+  query: sqlite3 {target} '{extra}'

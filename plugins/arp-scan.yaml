@@ -1,0 +1,13 @@
+name: arp-scan
+description: ARP-based host discovery on local networks
+author: royhills
+category: scanning
+default_cmd: sudo arp-scan --localnet
+commands:
+  target: sudo arp-scan {target}
+  interface: sudo arp-scan --interface={extra} --localnet
+tools:
+- arp-scan
+install:
+  apt: apt install -y arp-scan
+  brew: brew install arp-scan

@@ -1,0 +1,12 @@
+name: rush
+description: Parallel command execution tool
+author: shenwei356
+category: web
+default_cmd: rush -i {target} 'echo {}'
+commands:
+  fuzz: rush -i {target} 'nuclei -u {} -o {output}'
+  scan: rush -i {target} 'httpx -u {} -o {output}'
+tools:
+- rush
+install:
+  go: go install github.com/shenwei356/rush@latest

@@ -1,0 +1,12 @@
+name: chaos
+description: Chaos DNS dataset enumeration
+author: projectdiscovery
+category: recon
+default_cmd: chaos -d {target} -o {output}
+commands:
+  json: chaos -d {target} -json -o {output}
+  silent: chaos -d {target} -silent -o {output}
+tools:
+- chaos
+install:
+  go: go install -v github.com/projectdiscovery/chaos-client/cmd/chaos@latest

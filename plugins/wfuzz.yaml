@@ -1,0 +1,14 @@
+name: wfuzz
+description: Web fuzzer for parameter and content discovery
+author: wfuzz
+category: fuzzing
+default_cmd: wfuzz -w /usr/share/wordlists/dirb/common.txt {target}/FUZZ
+commands:
+  params: wfuzz -w /usr/share/wordlists/params.txt -d "FUZZ=test" {target}
+  headers: 'wfuzz -w /usr/share/wordlists/dirb/common.txt -H "FUZZ: test" {target}'
+  basic: wfuzz -z list,admin-user -d "user=FUZZ&pass=test" {target}/login
+tools:
+- wfuzz
+install:
+  pip: pip install wfuzz
+  brew: brew install wfuzz

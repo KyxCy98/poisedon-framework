@@ -1,0 +1,13 @@
+name: cloudfox
+description: Cloud enumeration and situational awareness
+author: BishopFox
+category: cloud
+tools:
+- cloudfox
+install:
+  go: go install github.com/BishopFox/cloudfox@latest
+default_cmd: cloudfox aws -p {target} -o {output}
+commands:
+  enum: cloudfox aws -p {target} --enum -o {output}
+  check: cloudfox aws -p {target} --check -o {output}
+  dump: cloudfox aws -p {target} --dump -o {output}

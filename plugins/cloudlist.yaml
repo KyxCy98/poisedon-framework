@@ -1,0 +1,13 @@
+name: cloudlist
+description: Multi-cloud resource enumeration
+author: projectdiscovery
+category: cloud
+default_cmd: cloudlist -c {target} -o {output}
+commands:
+  aws: cloudlist -t aws -c {target} -o {output}
+  gcp: cloudlist -t gcp -c {target} -o {output}
+  azure: cloudlist -t azure -c {target} -o {output}
+tools:
+- cloudlist
+install:
+  go: go install -v github.com/projectdiscovery/cloudlist/cmd/cloudlist@latest

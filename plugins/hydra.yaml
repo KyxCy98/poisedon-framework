@@ -1,0 +1,17 @@
+name: hydra
+description: Online password cracking and login brute-forcer
+author: vanhauser
+category: password
+default_cmd: hydra -l admin -P /usr/share/wordlists/rockyou.txt {target} ssh
+commands:
+  ssh: hydra -l {extra} -P /usr/share/wordlists/rockyou.txt {target} ssh
+  ftp: hydra -l {extra} -P /usr/share/wordlists/rockyou.txt {target} ftp
+  http: hydra -L users.txt -P /usr/share/wordlists/rockyou.txt {target} http-post-form
+    "/login:user=^USER^&pass=^PASS^:F=incorrect"
+  mysql: hydra -l root -P /usr/share/wordlists/rockyou.txt {target} mysql
+  rdp: hydra -l administrator -P /usr/share/wordlists/rockyou.txt rdp://{target}
+tools:
+- hydra
+install:
+  apt: apt install -y hydra
+  brew: brew install hydra

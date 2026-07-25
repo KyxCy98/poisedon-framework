@@ -1,0 +1,15 @@
+name: shodan
+description: Shodan search engine for internet-connected devices
+author: shodan
+category: recon
+default_cmd: shodan search {target}
+commands:
+  host: shodan host {target}
+  count: shodan count {target}
+  scan: shodan scan submit {target}
+  dns: shodan dns resolve {target}
+tools:
+- shodan
+install:
+  pip: pip install shodan
+  brew: brew install shodan

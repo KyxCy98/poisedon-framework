@@ -1,0 +1,13 @@
+name: gitleaks
+description: Git repository secret scanning tool
+author: zricethezav
+category: vuln
+default_cmd: gitleaks detect -s {target} -r {output}
+commands:
+  scan: gitleaks detect -s {target} -v -r {output}
+  git: gitleaks git --remote {target} -r {output}
+tools:
+- gitleaks
+install:
+  go: go install github.com/zricethezav/gitleaks/v8@latest
+  brew: brew install gitleaks

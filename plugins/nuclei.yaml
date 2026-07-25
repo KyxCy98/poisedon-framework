@@ -1,0 +1,17 @@
+name: nuclei
+description: Fast vulnerability scanner based on YAML templates
+author: projectdiscovery
+category: web
+default_cmd: nuclei -u {target} -o {output}
+commands:
+  critical: nuclei -u {target} -s critical -o {output}
+  high: nuclei -u {target} -s high -o {output}
+  cves: nuclei -u {target} -tags cve -o {output}
+  tech: nuclei -u {target} -tags tech -o {output}
+  exposures: nuclei -u {target} -tags exposure -o {output}
+  full: nuclei -u {target} -severity critical,high,medium -o {output}
+tools:
+- nuclei
+install:
+  go: go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
+  brew: brew install nuclei

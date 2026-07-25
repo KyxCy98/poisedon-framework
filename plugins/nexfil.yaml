@@ -1,0 +1,10 @@
+name: nexfil
+description: Username search across 350+ social networks
+author: thewhiteh4t
+category: osint
+tools:
+- nexfil
+install:
+  pip: pip install nexfil
+default_cmd: nexfil -u {target} -o {output}
+commands: {}

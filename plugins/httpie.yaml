@@ -1,0 +1,15 @@
+name: httpie
+description: Modern HTTP command-line client for API testing
+author: httpie
+category: api
+tools:
+- http
+install:
+  apt: apt install -y httpie
+  brew: brew install httpie
+default_cmd: http {target}
+commands:
+  headers: http {target} -v
+  json: http POST {target} name=test value=123
+  auth: http -a {extra} {target}
+  follow: http --follow {target}

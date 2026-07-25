@@ -1,0 +1,14 @@
+name: trufflehog
+description: Secrets and credential scanning in repositories
+author: trufflesecurity
+category: vuln
+default_cmd: trufflehog git {target} --json -o {output}
+commands:
+  filesystem: trufflehog filesystem {target} --json -o {output}
+  s3: trufflehog s3 --bucket={target} --json -o {output}
+  github: trufflehog github --repo={target} --json -o {output}
+tools:
+- trufflehog
+install:
+  go: go install github.com/trufflesecurity/trufflehog@latest
+  brew: brew install trufflehog

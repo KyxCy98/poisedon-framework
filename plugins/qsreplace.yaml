@@ -1,0 +1,10 @@
+name: qsreplace
+description: Replace query string parameter values
+author: tomnomnom
+category: web
+tools:
+- qsreplace
+install:
+  go: go install github.com/tomnomnom/qsreplace@latest
+default_cmd: echo {target} | qsreplace 'test'
+commands: {}

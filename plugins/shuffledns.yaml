@@ -1,0 +1,13 @@
+name: shuffledns
+description: Mass DNS resolver and wildcard filter
+author: projectdiscovery
+category: recon
+default_cmd: shuffledns -d {target} -w /usr/share/wordlists/subdomains.txt -r /etc/resolv.conf
+  -o {output}
+commands:
+  silent: shuffledns -d {target} -w /usr/share/wordlists/subdomains.txt -r /etc/resolv.conf
+    -silent -o {output}
+tools:
+- shuffledns
+install:
+  go: go install -v github.com/projectdiscovery/shuffledns/cmd/shuffledns@latest

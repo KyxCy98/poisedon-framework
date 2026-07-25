@@ -1,0 +1,12 @@
+name: graphqlmap
+description: GraphQL vulnerability testing tool
+author: swisskyrepo
+category: api
+tools:
+- graphqlmap
+install:
+  pip: pip install graphqlmap
+default_cmd: graphqlmap -u {target} -o {output}
+commands:
+  dump: graphqlmap -u {target} --dump -o {output}
+  interactive: graphqlmap -u {target} --interactive

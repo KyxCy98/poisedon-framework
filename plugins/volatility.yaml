@@ -1,0 +1,15 @@
+name: volatility
+description: Memory forensics framework
+author: volatilityfoundation
+category: forensics
+default_cmd: volatility -f {target} imageinfo
+commands:
+  pslist: volatility -f {target} --profile={extra} pslist
+  netscan: volatility -f {target} --profile={extra} netscan
+  dump: volatility -f {target} --profile={extra} memdump -D {output}
+  hashdump: volatility -f {target} --profile={extra} hashdump
+tools:
+- volatility
+install:
+  pip: pip install volatility3
+  apt: apt install -y volatility

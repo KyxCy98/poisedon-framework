@@ -1,0 +1,14 @@
+name: feroxbuster
+description: Recursive content discovery tool written in Rust
+author: epi052
+category: fuzzing
+default_cmd: feroxbuster -u {target} -o {output}
+commands:
+  ext: feroxbuster -u {target} -x php,asp,js -o {output}
+  deep: feroxbuster -u {target} -d 5 -o {output}
+  smart: feroxbuster -u {target} --smart -o {output}
+tools:
+- feroxbuster
+install:
+  apt: apt install -y feroxbuster
+  brew: brew install feroxbuster

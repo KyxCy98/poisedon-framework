@@ -1,0 +1,14 @@
+name: apktool
+description: APK reverse engineering and decompilation
+author: ibotpeaches
+category: mobile
+default_cmd: apktool d {target} -o {output}
+commands:
+  decode: apktool d {target} -o {output}
+  build: apktool b {target} -o {output}
+  nores: apktool d -r {target} -o {output}
+tools:
+- apktool
+install:
+  apt: apt install -y apktool
+  brew: brew install apktool

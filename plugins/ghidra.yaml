@@ -1,0 +1,12 @@
+name: ghidra
+description: Software reverse engineering (SRE) framework
+author: nsa
+category: re
+tools:
+- ghidra
+install:
+  brew: brew install ghidra
+default_cmd: ghidra {target} -o {output}
+commands:
+  analyze: ghidraHeadless {target} -postAnalysis /path/to/script.py -o {output}
+  import: ghidra {target} -import -o {output}

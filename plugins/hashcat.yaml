@@ -1,0 +1,15 @@
+name: hashcat
+description: Advanced hash cracking utility
+author: hashcat
+category: password
+default_cmd: hashcat -m 0 -a 0 {target} /usr/share/wordlists/rockyou.txt
+commands:
+  md5: hashcat -m 0 -a 0 {target} /usr/share/wordlists/rockyou.txt
+  sha1: hashcat -m 100 -a 0 {target} /usr/share/wordlists/rockyou.txt
+  sha256: hashcat -m 1400 -a 0 {target} /usr/share/wordlists/rockyou.txt
+  bcrypt: hashcat -m 3200 -a 3 {target} ?a?a?a?a?a?a?a?a
+tools:
+- hashcat
+install:
+  apt: apt install -y hashcat
+  brew: brew install hashcat

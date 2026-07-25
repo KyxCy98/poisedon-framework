@@ -1,0 +1,14 @@
+name: theHarvester
+description: Email, subdomain and name OSINT gathering
+author: laramies
+category: osint
+default_cmd: theHarvester -d {target} -b google -f {output}
+commands:
+  all: theHarvester -d {target} -b google,linkedin,bing -f {output}
+  linkedin: theHarvester -d {target} -b linkedin
+  dns: theHarvester -d {target} -b dns
+tools:
+- theHarvester
+install:
+  pip: pip install theHarvester
+  brew: brew install theharvester

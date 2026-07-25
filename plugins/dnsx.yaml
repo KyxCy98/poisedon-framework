@@ -1,0 +1,19 @@
+name: dnsx
+description: Fast and multi-purpose DNS toolkit
+author: projectdiscovery
+category: recon
+default_cmd: dnsx -d {target} -a
+commands:
+  a: dnsx -d {target} -a
+  aaaa: dnsx -d {target} -aaaa
+  cname: dnsx -d {target} -cname
+  mx: dnsx -d {target} -mx
+  ns: dnsx -d {target} -ns
+  txt: dnsx -d {target} -txt
+  soa: dnsx -d {target} -soa
+  wildcard: dnsx -d {target} -wd
+tools:
+- dnsx
+install:
+  go: go install -v github.com/projectdiscovery/dnsx/cmd/dnsx@latest
+  brew: brew install dnsx

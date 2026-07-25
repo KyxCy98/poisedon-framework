@@ -1,0 +1,12 @@
+name: gospider
+description: Fast web spider written in Go
+author: jaeles-project
+category: web
+default_cmd: gospider -s {target} -o {output}
+commands:
+  deep: gospider -s {target} -d 3 -c 50 -o {output}
+  js: gospider -s {target} --js -o {output}
+tools:
+- gospider
+install:
+  go: go install github.com/jaeles-project/gospider@latest

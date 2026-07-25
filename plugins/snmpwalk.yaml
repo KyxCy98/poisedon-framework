@@ -1,0 +1,13 @@
+name: snmpwalk
+description: SNMP MIB query and enumeration tool
+author: net-snmp
+category: network
+tools:
+- snmpwalk
+install:
+  apt: apt install -y snmp
+default_cmd: snmpwalk -v2c -c public {target}
+commands:
+  v1: snmpwalk -v1 -c public {target}
+  v3: snmpwalk -v3 -u user -l authNoPriv -a MD5 -A password {target}
+  system: snmpwalk -v2c -c public {target} 1.3.6.1.2.1.1

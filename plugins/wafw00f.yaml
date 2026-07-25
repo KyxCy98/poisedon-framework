@@ -1,0 +1,14 @@
+name: wafw00f
+description: Web application firewall detection and fingerprinting
+author: EnableSecurity
+category: web
+default_cmd: wafw00f {target} -o {output}
+commands:
+  all: wafw00f {target} -a -o {output}
+  verbose: wafw00f {target} -v -o {output}
+tools:
+- wafw00f
+install:
+  apt: apt install -y wafw00f
+  pip: pip install wafw00f
+  brew: brew install wafw00f

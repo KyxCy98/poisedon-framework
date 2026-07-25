@@ -1,0 +1,14 @@
+name: xsstrike
+description: Advanced XSS detection and exploitation suite
+author: s0md3v
+category: vuln
+default_cmd: xsstrike -u {target}
+commands:
+  crawl: xsstrike -u {target} --crawl
+  params: xsstrike -u {target} --params
+tools:
+- xsstrike
+install:
+  pip: pip install xsstrike
+  git: git clone https://github.com/s0md3v/XSStrike.git /opt/XSStrike && pip install
+    -r /opt/XSStrike/requirements.txt

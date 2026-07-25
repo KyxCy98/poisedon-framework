@@ -1,0 +1,14 @@
+name: maigret
+description: Username search across thousands of sites
+author: soxoj
+category: osint
+default_cmd: maigret {target} --output {output}
+commands:
+  all: maigret {target} --all-sites --output {output}
+  json: maigret {target} --json --output {output}
+  timeout: maigret {target} --timeout 30 --output {output}
+tools:
+- maigret
+install:
+  pip: pip install maigret
+  brew: brew install maigret

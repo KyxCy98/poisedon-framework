@@ -1,0 +1,14 @@
+name: cariddi
+description: Fast crawler for endpoint and secret discovery
+author: edoardottt
+category: web
+default_cmd: cariddi -u {target} -o {output}
+commands:
+  deep: cariddi -u {target} -deep -o {output}
+  cors: cariddi -u {target} -cors -o {output}
+  secret: cariddi -u {target} -s -o {output}
+  all: cariddi -u {target} -e -cors -s -deep -o {output}
+tools:
+- cariddi
+install:
+  go: go install github.com/edoardottt/cariddi/cmd/cariddi@latest

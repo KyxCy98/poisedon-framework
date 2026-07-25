@@ -1,0 +1,10 @@
+name: gcp-scanner
+description: GCP resource enumeration tool
+author: google
+category: cloud
+tools:
+- gcp-scanner
+install:
+  pip: pip install gcp-scanner
+default_cmd: gcp-scanner -o {output} -s {target}
+commands: {}

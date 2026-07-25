@@ -1,0 +1,12 @@
+name: scoutsuite
+description: Multi-cloud security auditing framework
+author: nccgroup
+category: cloud
+default_cmd: scout aws -o {output} --report-dir {output}
+commands:
+  gcp: scout gcp -o {output} --report-dir {output}
+  azure: scout azure -o {output} --report-dir {output}
+tools:
+- scout
+install:
+  pip: pip install scoutsuite

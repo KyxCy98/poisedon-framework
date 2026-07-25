@@ -1,0 +1,15 @@
+name: jwt_tool
+description: JWT security testing toolkit
+author: ticarpi
+category: vuln
+default_cmd: jwt_tool {target}
+commands:
+  scan: jwt_tool -t {target} -rc
+  crack: jwt_tool {target} -C -d /usr/share/wordlists/rockyou.txt
+  none: jwt_tool {target} -X a
+tools:
+- jwt_tool
+install:
+  pip: pip install jwt-tool
+  git: git clone https://github.com/ticarpi/jwt_tool.git /opt/jwt_tool && pip install
+    -r /opt/jwt_tool/requirements.txt

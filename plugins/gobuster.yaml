@@ -1,0 +1,15 @@
+name: gobuster
+description: Directory/file and DNS busting tool
+author: oj
+category: fuzzing
+default_cmd: gobuster dir -u {target} -w /usr/share/wordlists/dirb/common.txt -o {output}
+commands:
+  dir: gobuster dir -u {target} -w /usr/share/wordlists/dirb/common.txt -o {output}
+  dns: gobuster dns -d {target} -w /usr/share/wordlists/subdomains.txt -o {output}
+  vhost: gobuster vhost -u {target} -w /usr/share/wordlists/subdomains.txt -o {output}
+tools:
+- gobuster
+install:
+  apt: apt install -y gobuster
+  go: go install github.com/OJ/gobuster/v3@latest
+  brew: brew install gobuster

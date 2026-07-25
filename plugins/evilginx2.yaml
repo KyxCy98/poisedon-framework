@@ -1,0 +1,11 @@
+name: evilginx2
+description: Advanced phishing framework with 2FA bypass
+author: kgretzky
+category: social
+tools:
+- evilginx
+install:
+  go: go install github.com/kgretzky/evilginx2@latest
+default_cmd: evilginx -p {target}
+commands:
+  phishlets: evilginx -p {target} -l

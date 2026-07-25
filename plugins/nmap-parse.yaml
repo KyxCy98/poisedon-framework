@@ -1,0 +1,12 @@
+name: nmap-parse
+description: Nmap XML output parser and report generator
+author: pajeetsingh
+category: utility
+tools:
+- nmap-parse
+install:
+  pip: pip install python-libnmap
+default_cmd: nmap-parse {target} -o {output}
+commands:
+  report: nmap-parse {target} -f html -o {output}
+  csv: nmap-parse {target} -f csv -o {output}

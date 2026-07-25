@@ -1,0 +1,15 @@
+name: netcat
+description: Swiss army knife for TCP/UDP networking
+author: hobbit
+category: network
+default_cmd: nc -zv {target} 80 443 22 8080
+commands:
+  port: nc -zv {target} {extra}
+  listen: nc -lvnp {extra}
+  udp: nc -zuv {target} {extra}
+  banner: nc -v -n -z -w3 {target} {extra}
+tools:
+- nc
+install:
+  apt: apt install -y netcat-openbsd
+  brew: brew install netcat

@@ -1,0 +1,14 @@
+name: crunch
+description: Wordlist generation tool
+author: crunch
+category: password
+tools:
+- crunch
+install:
+  apt: apt install -y crunch
+default_cmd: crunch 8 12 abcdef123 -o {output}
+commands:
+  numeric: crunch 6 10 0123456789 -o {output}
+  charset: crunch {extra} {extra} -f /usr/share/crunch/charset.lst mixalpha-numeric
+    -o {output}
+  pattern: crunch 8 8 -t {extra}@@@@ -o {output}

@@ -1,0 +1,12 @@
+name: x8
+description: Hidden parameter discovery and fuzzer
+author: Sh1Yo
+category: web
+default_cmd: x8 -u {target} -o {output}
+commands:
+  deep: x8 -u {target} --deep -o {output}
+  wordlist: x8 -u {target} -w /usr/share/wordlists/params.txt -o {output}
+tools:
+- x8
+install:
+  go: go install github.com/Sh1Yo/x8@latest

@@ -1,0 +1,10 @@
+name: autopsy
+description: Digital forensics platform
+author: sleuthkit
+category: forensics
+tools:
+- autopsy
+install:
+  apt: apt install -y autopsy
+default_cmd: autopsy {target} -o {output}
+commands: {}

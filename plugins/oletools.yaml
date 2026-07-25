@@ -1,0 +1,12 @@
+name: oletools
+description: OLE2 file analysis for malware investigations
+author: decalage2
+category: forensics
+tools:
+- olevba
+install:
+  pip: pip install oletools
+default_cmd: olevba {target} -o {output}
+commands:
+  macro: olevba {target} -c -o {output}
+  decompress: olebrowse {target}

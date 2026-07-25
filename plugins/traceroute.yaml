@@ -1,0 +1,14 @@
+name: traceroute
+description: Network path tracing utility
+author: traceroute
+category: network
+default_cmd: traceroute {target}
+commands:
+  icmp: traceroute -I {target}
+  tcp: traceroute -T -p {extra} {target}
+  quick: traceroute -n {target}
+tools:
+- traceroute
+install:
+  apt: apt install -y traceroute
+  brew: brew install traceroute

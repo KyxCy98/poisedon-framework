@@ -1,0 +1,13 @@
+name: rsmangler
+description: Wordlist mutation and mangling tool
+author: digininja
+category: password
+tools:
+- rsmangler
+install:
+  apt: apt install -y rsmangler
+default_cmd: rsmangler --file {target} -o {output}
+commands:
+  min: rsmangler --file {target} --min 8 -o {output}
+  max: rsmangler --file {target} --max 12 -o {output}
+  perms: rsmangler --file {target} --perms -o {output}

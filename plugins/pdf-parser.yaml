@@ -1,0 +1,13 @@
+name: pdf-parser
+description: PDF file analysis and parsing tool
+author: DidierStevens
+category: forensics
+tools:
+- pdf-parser.py
+install:
+  pip: pip install pdf-parser
+default_cmd: pdf-parser.py {target}
+commands:
+  search: pdf-parser.py -s {extra} {target}
+  stats: pdf-parser.py -a {target}
+  objects: pdf-parser.py -o {extra} {target}

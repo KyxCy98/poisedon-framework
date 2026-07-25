@@ -1,0 +1,10 @@
+name: setoolkit
+description: Social Engineering Toolkit
+author: trustedsec
+category: social
+tools:
+- setoolkit
+install:
+  apt: apt install -y set
+default_cmd: setoolkit
+commands: {}

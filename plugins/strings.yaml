@@ -1,0 +1,13 @@
+name: strings
+description: Extract printable strings from binaries
+author: gnu
+category: re
+tools:
+- strings
+install:
+  apt: apt install -y binutils
+default_cmd: strings -n 6 {target}
+commands:
+  all: strings -n 6 {target}
+  elf: strings -n 4 -e l {target}
+  output: strings -n 6 {target} > {output}

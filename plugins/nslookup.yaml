@@ -1,0 +1,12 @@
+name: nslookup
+description: Name server lookup utility
+author: isc
+category: recon
+default_cmd: nslookup {target}
+commands:
+  type: nslookup -type=any {target}
+tools:
+- nslookup
+install:
+  apt: apt install -y dnsutils
+  brew: brew install bind

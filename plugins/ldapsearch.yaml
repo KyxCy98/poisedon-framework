@@ -1,0 +1,13 @@
+name: ldapsearch
+description: LDAP directory search and enumeration
+author: openldap
+category: recon
+default_cmd: ldapsearch -x -H ldap://{target} -b 'dc={extra},dc=local'
+commands:
+  base: ldapsearch -x -H ldap://{target} -b '' -s base
+  anon: ldapsearch -x -H ldap://{target} -b 'dc={extra},dc=local' -s sub '(objectclass=*)'
+tools:
+- ldapsearch
+install:
+  apt: apt install -y ldap-utils
+  brew: brew install openldap

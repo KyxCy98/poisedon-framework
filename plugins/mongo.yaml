@@ -1,0 +1,12 @@
+name: mongo
+description: MongoDB database client
+author: mongodb
+category: database
+tools:
+- mongosh
+install:
+  apt: apt install -y mongodb-clients
+default_cmd: mongosh {target}:27017/{extra}
+commands:
+  list: mongosh {target}:27017 --eval 'db.adminCommand("listDatabases")'
+  dump: mongodump --host {target} --out {output}

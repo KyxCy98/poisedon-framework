@@ -1,0 +1,14 @@
+name: evil-winrm
+description: Windows WinRM shell for penetration testing
+author: Hackplayers
+category: exploit
+tools:
+- evil-winrm
+install:
+  apt: apt install -y evil-winrm
+  brew: brew install evil-winrm
+default_cmd: evil-winrm -i {target} -u {extra}
+commands:
+  hash: evil-winrm -i {target} -u {extra} -H administrator
+  key: evil-winrm -i {target} -S -k {extra}
+  ssl: evil-winrm -i {target} -u {extra} -S

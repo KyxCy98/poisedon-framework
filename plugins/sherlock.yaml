@@ -1,0 +1,14 @@
+name: sherlock
+description: Username search across social networks
+author: sherlock-project
+category: osint
+default_cmd: sherlock {target} --output {output}
+commands:
+  csv: sherlock {target} --csv {output}
+  all: sherlock {target} --all --output {output}
+  timeout: sherlock {target} --timeout 30 --output {output}
+tools:
+- sherlock
+install:
+  pip: pip install sherlock-project
+  brew: brew install sherlock

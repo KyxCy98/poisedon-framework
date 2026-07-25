@@ -1,0 +1,15 @@
+name: dalfox
+description: Fast parameter-based XSS scanner
+author: hahwul
+category: web
+default_cmd: dalfox url {target} -o {output}
+commands:
+  file: dalfox file {target} -o {output}
+  pipeline: dalfox pipe -o {output}
+  mining: dalfox url {target} --mining-dict -o {output}
+  blind: dalfox url {target} --blind {extra} -o {output}
+tools:
+- dalfox
+install:
+  go: go install github.com/hahwul/dalfox/v2@latest
+  brew: brew install dalfox

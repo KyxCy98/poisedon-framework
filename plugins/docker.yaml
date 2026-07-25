@@ -1,0 +1,17 @@
+name: docker
+description: Container management and deployment tool
+author: docker
+category: container
+tools:
+- docker
+install:
+  apt: apt install -y docker.io
+  brew: brew install docker
+default_cmd: docker ps --filter name={target}
+commands:
+  ps: docker ps -a
+  images: docker images
+  exec: docker exec -it {target} sh
+  logs: docker logs {target}
+  inspect: docker inspect {target}
+  prune: docker system prune -f

@@ -1,0 +1,13 @@
+name: gowitness
+description: Web screenshot utility with Chrome headless
+author: sensepost
+category: web
+default_cmd: gowitness single {target} --destination {output}
+commands:
+  file: gowitness file -f {target} --destination {output}
+  scan: gowitness scan --destination {output}
+tools:
+- gowitness
+install:
+  go: go install github.com/sensepost/gowitness@latest
+  brew: brew install gowitness

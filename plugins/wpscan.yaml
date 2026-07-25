@@ -1,0 +1,15 @@
+name: wpscan
+description: WordPress security scanner
+author: wpscan
+category: vuln
+default_cmd: wpscan --url {target} -o {output}
+commands:
+  enumerate: wpscan --url {target} --enumerate u,vp,vt -o {output}
+  api: wpscan --url {target} --api-token YOUR_TOKEN -o {output}
+  passwords: wpscan --url {target} --passwords /usr/share/wordlists/rockyou.txt --usernames
+    admin -o {output}
+tools:
+- wpscan
+install:
+  apt: apt install -y wpscan
+  brew: brew install wpscan

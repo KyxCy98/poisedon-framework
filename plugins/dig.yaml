@@ -1,0 +1,16 @@
+name: dig
+description: DNS lookup utility
+author: isc
+category: recon
+default_cmd: dig {target} ANY +short
+commands:
+  mx: dig {target} MX +short
+  ns: dig {target} NS +short
+  txt: dig {target} TXT +short
+  soa: dig {target} SOA +short
+  axfr: dig AXFR {target}
+tools:
+- dig
+install:
+  apt: apt install -y dnsutils
+  brew: brew install bind

@@ -1,0 +1,12 @@
+name: alterx
+description: Subdomain permutation and alteration engine
+author: projectdiscovery
+category: recon
+default_cmd: alterx -l {target} -o {output}
+commands:
+  permute: alterx -l {target} -permute -o {output}
+  enrich: alterx -l {target} -enrich -o {output}
+tools:
+- alterx
+install:
+  go: go install -v github.com/projectdiscovery/alterx/cmd/alterx@latest

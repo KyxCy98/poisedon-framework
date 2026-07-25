@@ -1,0 +1,13 @@
+name: redis-cli
+description: Redis database CLI client
+author: redis
+category: database
+tools:
+- redis-cli
+install:
+  apt: apt install -y redis-tools
+default_cmd: redis-cli -h {target} -p 6379
+commands:
+  info: redis-cli -h {target} info
+  keys: redis-cli -h {target} keys '*'
+  dump: redis-cli -h {target} --rdb {output}

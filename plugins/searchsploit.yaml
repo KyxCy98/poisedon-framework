@@ -1,0 +1,14 @@
+name: searchsploit
+description: Exploit Database search tool
+author: offensive-security
+category: exploit
+default_cmd: searchsploit {target}
+commands:
+  cve: searchsploit --cve {target}
+  exact: searchsploit -e {target}
+  www: searchsploit -w {target}
+tools:
+- searchsploit
+install:
+  apt: apt install -y exploitdb
+  brew: brew install exploitdb

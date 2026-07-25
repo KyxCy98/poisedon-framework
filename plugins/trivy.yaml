@@ -1,0 +1,15 @@
+name: trivy
+description: Container and filesystem vulnerability scanner
+author: aquasecurity
+category: cloud
+tools:
+- trivy
+install:
+  apt: apt install -y trivy
+  brew: brew install trivy
+default_cmd: trivy image {target} -o {output}
+commands:
+  repo: trivy repo {target} -o {output}
+  fs: trivy fs {target} -o {output}
+  config: trivy config {target} -o {output}
+  k8s: trivy k8s --cluster {target} -o {output}

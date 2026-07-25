@@ -1,0 +1,18 @@
+name: openssl
+description: SSL/TLS toolkit for certificate inspection
+author: openssl
+category: crypto
+default_cmd: openssl s_client -connect {target}:443 -servername {target} < /dev/null
+  2>/dev/null | openssl x509 -text
+commands:
+  cert: openssl s_client -connect {target}:443 -servername {target} < /dev/null 2>/dev/null
+    | openssl x509 -text
+  expiry: openssl s_client -connect {target}:443 -servername {target} < /dev/null
+    2>/dev/null | openssl x509 -noout -dates
+  chain: openssl s_client -connect {target}:443 -servername {target} -showcerts <
+    /dev/null 2>/dev/null
+tools:
+- openssl
+install:
+  apt: apt install -y openssl
+  brew: brew install openssl

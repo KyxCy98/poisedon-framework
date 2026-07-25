@@ -1,0 +1,14 @@
+name: socat
+description: Multipurpose relay and networking tool
+author: dest-unreach
+category: network
+default_cmd: socat - TCP:{target}:{extra}
+commands:
+  listen: socat TCP-LISTEN:{extra},reuseaddr,fork -
+  ssl: socat - OPENSSL:{target}:{extra},verify=0
+  forward: socat TCP-LISTEN:8080,fork TCP:{target}:80
+tools:
+- socat
+install:
+  apt: apt install -y socat
+  brew: brew install socat

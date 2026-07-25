@@ -1,0 +1,13 @@
+name: recon-ng
+description: Full-featured reconnaissance framework
+author: lanmaster53
+category: osint
+default_cmd: recon-ng -r <(echo 'set SOURCE {target}; run')
+commands:
+  workspaces: recon-ng -w {target}
+  marketplace: recon-ng -r <(echo 'marketplace install all')
+tools:
+- recon-ng
+install:
+  pip: pip install recon-ng
+  brew: brew install recon-ng

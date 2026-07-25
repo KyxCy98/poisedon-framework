@@ -1,0 +1,10 @@
+name: onesixtyone
+description: Fast SNMP community string scanner
+author: trailor
+category: network
+tools:
+- onesixtyone
+install:
+  apt: apt install -y onesixtyone
+default_cmd: onesixtyone -c /usr/share/wordlists/snmp-strings.txt {target}
+commands: {}

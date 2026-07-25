@@ -1,0 +1,15 @@
+name: tmux
+description: Terminal multiplexer for session management
+author: tmux
+category: utility
+tools:
+- tmux
+install:
+  apt: apt install -y tmux
+  brew: brew install tmux
+default_cmd: tmux new-session -s {target}
+commands:
+  attach: tmux attach -t {target}
+  list: tmux list-sessions
+  kill: tmux kill-session -t {target}
+  split: tmux split-window -h

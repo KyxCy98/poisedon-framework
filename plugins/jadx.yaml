@@ -1,0 +1,14 @@
+name: jadx
+description: Dex to Java decompiler for Android apps
+author: skylot
+category: mobile
+default_cmd: jadx {target} -d {output}
+commands:
+  show: jadx --show-bad-code {target} -d {output}
+  full: jadx -x {target} -d {output}
+  gui: jadx-gui {target}
+tools:
+- jadx
+install:
+  apt: apt install -y jadx
+  brew: brew install jadx

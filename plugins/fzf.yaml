@@ -1,0 +1,11 @@
+name: fzf
+description: Fuzzy finder for command-line searching
+author: junegunn
+category: utility
+tools:
+- fzf
+install:
+  apt: apt install -y fzf
+  brew: brew install fzf
+default_cmd: cat {target} | fzf
+commands: {}

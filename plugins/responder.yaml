@@ -1,0 +1,15 @@
+name: responder
+description: LLMNR, NBT-NS and MDNS poisoner
+author: lgandx
+category: exploit
+default_cmd: sudo responder -I {target} -v
+commands:
+  eth: sudo responder -I eth0 -v
+  analyze: sudo responder -I {target} -A
+  wpad: sudo responder -I {target} -wF
+  lm: sudo responder -I {target} --lm
+tools:
+- responder
+install:
+  apt: apt install -y responder
+  brew: brew install responder

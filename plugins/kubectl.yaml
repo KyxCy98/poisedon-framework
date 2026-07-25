@@ -1,0 +1,16 @@
+name: kubectl
+description: Kubernetes command-line tool
+author: kubernetes
+category: cloud
+tools:
+- kubectl
+install:
+  apt: apt install -y kubectl
+  brew: brew install kubectl
+default_cmd: kubectl get all --kubeconfig={target}
+commands:
+  pods: kubectl get pods --all-namespaces --kubeconfig={target}
+  secrets: kubectl get secrets --all-namespaces --kubeconfig={target}
+  nodes: kubectl get nodes --kubeconfig={target}
+  describe: kubectl describe {extra} --kubeconfig={target}
+  exec: kubectl exec -it {extra} -- sh

@@ -1,0 +1,14 @@
+name: zmap
+description: Fast single-packet network scanner
+author: zmap
+category: scanning
+default_cmd: sudo zmap -p 80 {target} -o {output}
+commands:
+  '443': sudo zmap -p 443 {target} -o {output}
+  range: sudo zmap -p {extra} {target} -o {output}
+  banner: sudo zmap --banner -p 80 {target} -o {output}
+tools:
+- zmap
+install:
+  apt: apt install -y zmap
+  brew: brew install zmap

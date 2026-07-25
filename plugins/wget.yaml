@@ -1,0 +1,14 @@
+name: wget
+description: Download files and mirror websites
+author: gnu
+category: utility
+default_cmd: wget -O {output} {target}
+commands:
+  mirror: wget -m -p -E -k -K -np {target}
+  recursive: wget -r -l 2 -np {target}
+  dir: wget -P {output} {target}
+tools:
+- wget
+install:
+  apt: apt install -y wget
+  brew: brew install wget

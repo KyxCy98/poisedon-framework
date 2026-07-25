@@ -1,0 +1,10 @@
+name: infoga
+description: Email OSINT and information gathering
+author: m4ll0k
+category: osint
+tools:
+- infoga
+install:
+  git: git clone https://github.com/m4ll0k/Infoga.git /opt/Infoga
+default_cmd: python3 /opt/Infoga/infoga.py --domain {target}
+commands: {}

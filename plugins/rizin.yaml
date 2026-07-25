@@ -1,0 +1,10 @@
+name: rizin
+description: Unix-like reverse engineering framework
+author: rizinorg
+category: re
+tools:
+- rz
+install:
+  pip: pip install rizin
+default_cmd: rz -q -c 'aaa; afl' {target}
+commands: {}

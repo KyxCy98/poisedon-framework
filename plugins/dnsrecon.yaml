@@ -1,0 +1,15 @@
+name: dnsrecon
+description: DNS enumeration and reconnaissance
+author: darkoperator
+category: recon
+default_cmd: dnsrecon -d {target}
+commands:
+  zone: dnsrecon -d {target} -t zone
+  brute: dnsrecon -d {target} -D /usr/share/wordlists/dns.txt -t brt
+  srv: dnsrecon -d {target} -t srv
+tools:
+- dnsrecon
+install:
+  apt: apt install -y dnsrecon
+  pip: pip install dnsrecon
+  brew: brew install dnsrecon

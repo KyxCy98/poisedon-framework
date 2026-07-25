@@ -1,0 +1,11 @@
+name: hash-identifier
+description: Hash type identification tool
+author: psypanda
+category: crypto
+default_cmd: echo '{target}' | hash-identifier
+commands: {}
+tools:
+- hash-identifier
+install:
+  apt: apt install -y hash-identifier
+  pip: pip install hashid

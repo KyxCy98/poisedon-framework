@@ -1,0 +1,11 @@
+name: blc
+description: Broken link checker for websites
+author: stevenvachon
+category: web
+tools:
+- blc
+install:
+  npm: npm install -g broken-link-checker
+default_cmd: blc -r {target} -o {output}
+commands:
+  filter: blc -r {target} --filter-level 3 -o {output}

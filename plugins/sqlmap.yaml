@@ -1,0 +1,17 @@
+name: sqlmap
+description: Automatic SQL injection detection and exploitation
+author: sqlmapproject
+category: vuln
+default_cmd: sqlmap -u {target} --batch -o {output}
+commands:
+  crawl: sqlmap -u {target} --crawl 3 --batch -o {output}
+  dbs: sqlmap -u {target} --dbs --batch
+  tables: sqlmap -u {target} -D {extra} --tables --batch
+  dump: sqlmap -u {target} -D {extra} --dump --batch
+  os: sqlmap -u {target} --os-shell --batch
+tools:
+- sqlmap
+install:
+  apt: apt install -y sqlmap
+  pip: pip install sqlmap
+  brew: brew install sqlmap

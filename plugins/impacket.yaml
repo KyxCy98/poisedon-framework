@@ -1,0 +1,16 @@
+name: impacket
+description: Collection of Windows protocol tools
+author: fortra
+category: exploit
+default_cmd: impacket-smbexec {extra}@{target}
+commands:
+  smbexec: impacket-smbexec {extra}@{target}
+  psexec: impacket-psexec {extra}@{target}
+  wmiexec: impacket-wmiexec {extra}@{target}
+  secretsdump: impacket-secretsdump {extra}@{target}
+  getnpusers: impacket-GetNPUsers {target}/ -dc-ip {target} -no-pass
+tools:
+- impacket-smbexec
+install:
+  pip: pip install impacket
+  brew: brew install impacket

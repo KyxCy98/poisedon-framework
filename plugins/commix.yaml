@@ -1,0 +1,14 @@
+name: commix
+description: Command injection exploitation tool
+author: commixproject
+category: vuln
+default_cmd: commix -u {target} --batch
+commands:
+  crawl: commix -u {target} --crawl=3 --batch
+  level: commix -u {target} --level=3 --batch
+tools:
+- commix
+install:
+  git: git clone https://github.com/commixproject/commix.git /opt/commix && pip install
+    -r /opt/commix/requirements.txt
+  brew: brew install commix

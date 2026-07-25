@@ -1,0 +1,12 @@
+name: arachni
+description: Web application security scanner framework
+author: arachni
+category: vuln
+tools:
+- arachni
+install:
+  brew: brew install arachni
+default_cmd: arachni {target} --output {output}
+commands:
+  report: arachni_reporter {output} --reporter=html:outfile={output}.html
+  scope: arachni {target} --scope-pages 100 --output {output}

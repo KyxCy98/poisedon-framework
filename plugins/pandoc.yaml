@@ -1,0 +1,15 @@
+name: pandoc
+description: Document converter for report generation
+author: jgm
+category: utility
+tools:
+- pandoc
+install:
+  apt: apt install -y pandoc
+  brew: brew install pandoc
+default_cmd: pandoc {target} -o {output}.pdf
+commands:
+  html: pandoc {target} -o {output}.html
+  docx: pandoc {target} -o {output}.docx
+  md: pandoc {target} -t markdown -o {output}.md
+  pdf: pandoc {target} --pdf-engine=xelatex -o {output}.pdf

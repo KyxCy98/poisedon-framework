@@ -1,0 +1,13 @@
+name: sslscan
+description: SSL/TLS protocol and cipher scanner
+author: rbsec
+category: crypto
+default_cmd: sslscan {target}
+commands:
+  port: sslscan {target}:{extra}
+  all: sslscan --show-certificate {target}
+tools:
+- sslscan
+install:
+  apt: apt install -y sslscan
+  brew: brew install sslscan

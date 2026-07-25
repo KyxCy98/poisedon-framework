@@ -1,0 +1,13 @@
+name: mysql-client
+description: MySQL database client
+author: oracle
+category: database
+tools:
+- mysql
+install:
+  apt: apt install -y mysql-client
+default_cmd: mysql -h {target} -u root -p{extra}
+commands:
+  enum: mysql -h {target} -u root -p{extra} -e 'show databases;'
+  dump: mysqldump -h {target} -u root -p{extra} --all-databases -o {output}
+  query: mysql -h {target} -u root -p{extra} -e '{extra}'

@@ -1,0 +1,15 @@
+name: john
+description: John the Ripper password cracking tool
+author: openwall
+category: password
+default_cmd: john {target}
+commands:
+  wordlist: john --wordlist=/usr/share/wordlists/rockyou.txt {target}
+  rules: john --wordlist=/usr/share/wordlists/rockyou.txt --rules {target}
+  show: john --show {target}
+  incremental: john --incremental {target}
+tools:
+- john
+install:
+  apt: apt install -y john
+  brew: brew install john

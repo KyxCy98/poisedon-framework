@@ -1,0 +1,10 @@
+name: gophish
+description: Open-source phishing framework
+author: gophish
+category: social
+tools:
+- gophish
+install:
+  brew: brew install gophish
+default_cmd: gophish
+commands: {}

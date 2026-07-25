@@ -1,0 +1,13 @@
+name: aquatone
+description: Web screenshot and visual inspection tool
+author: michenriksen
+category: web
+default_cmd: aquatone -urls <(echo {target}) -out {output}
+commands:
+  file: aquatone -urls {target} -out {output}
+  chrome: aquatone -urls <(echo {target}) -chrome-path /usr/bin/chromium -out {output}
+tools:
+- aquatone
+install:
+  go: go install github.com/michenriksen/aquatone@latest
+  brew: brew install aquatone

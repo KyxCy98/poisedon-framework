@@ -1,0 +1,12 @@
+name: grype
+description: Container vulnerability scanner
+author: anchore
+category: cloud
+tools:
+- grype
+install:
+  brew: brew install grype
+default_cmd: grype {target} -o {output}
+commands:
+  dir: grype dir:{target} -o {output}
+  json: grype {target} -o json --output {output}

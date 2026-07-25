@@ -1,0 +1,13 @@
+name: osmedeus
+description: Fully automated offensive security framework
+author: j3ssie
+category: vuln
+default_cmd: osmedeus scan -t {target} -o {output}
+commands:
+  general: osmedeus scan -t {target} -m general -o {output}
+  vuln: osmedeus scan -t {target} -m vuln-scan -o {output}
+  quick: osmedeus scan -t {target} -m quick-scan -o {output}
+tools:
+- osmedeus
+install:
+  go: go install github.com/j3ssie/osmedeus@latest

@@ -1,0 +1,10 @@
+name: havoc
+description: Modern command and control framework
+author: havoc
+category: c2
+tools:
+- havoc
+install:
+  git: git clone https://github.com/HavocFramework/Havoc.git /opt/Havoc
+default_cmd: havoc server --profile {target}
+commands: {}

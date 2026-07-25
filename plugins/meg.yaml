@@ -1,0 +1,11 @@
+name: meg
+description: Fetch many paths for many hosts
+author: tomnomnom
+category: web
+tools:
+- meg
+install:
+  go: go install github.com/tomnomnom/meg@latest
+default_cmd: meg -d 1000 {target}
+commands:
+  paths: meg -d 1000 -v {target}

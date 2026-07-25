@@ -1,0 +1,12 @@
+name: statsgen
+description: Password statistics and analysis tool
+author: statsgen
+category: password
+tools:
+- statsgen
+install:
+  pip: pip install statsgen
+default_cmd: statsgen {target} -o {output}
+commands:
+  min: statsgen {target} --minlength 8 -o {output}
+  mask: statsgen {target} --hiderare -o {output}

@@ -1,0 +1,13 @@
+name: wifite
+description: Automated wireless security assessment
+author: derv82
+category: wireless
+tools:
+- wifite
+install:
+  apt: apt install -y wifite
+default_cmd: sudo wifite
+commands:
+  dict: sudo wifite --dict /usr/share/wordlists/rockyou.txt
+  wps: sudo wifite --wps
+  all: sudo wifite --all

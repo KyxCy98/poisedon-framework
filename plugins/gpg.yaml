@@ -1,0 +1,15 @@
+name: gpg
+description: GNU Privacy Guard encryption and signing
+author: gnupg
+category: crypto
+default_cmd: gpg --verify {target}
+commands:
+  encrypt: gpg -c -o {output} {target}
+  decrypt: gpg -o {output} {target}
+  import: gpg --import {target}
+  list: gpg --list-keys
+tools:
+- gpg
+install:
+  apt: apt install -y gnupg
+  brew: brew install gnupg

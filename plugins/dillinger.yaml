@@ -1,0 +1,10 @@
+name: dillinger
+description: Markdown to HTML report converter
+author: joemccann
+category: utility
+tools:
+- grip
+install:
+  pip: pip install grip
+default_cmd: grip {target} --export {output}.html
+commands: {}

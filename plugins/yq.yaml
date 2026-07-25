@@ -1,0 +1,14 @@
+name: yq
+description: YAML/JSON/XML processor and query tool
+author: mikefarah
+category: utility
+tools:
+- yq
+install:
+  apt: apt install -y yq
+  brew: brew install yq
+default_cmd: yq '{extra}' {target}
+commands:
+  pretty: yq '{extra}' {target}
+  eval: yq eval '{extra}' {target}
+  merge: yq eval-all 'select(fileIndex==0) * select(fileIndex==1)' {target} {extra}

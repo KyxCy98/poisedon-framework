@@ -1,0 +1,13 @@
+name: asnmap
+description: ASN and organization network discovery
+author: projectdiscovery
+category: web
+tools:
+- asnmap
+install:
+  go: go install -v github.com/projectdiscovery/asnmap/cmd/asnmap@latest
+default_cmd: asnmap -d {target} -o {output}
+commands:
+  asn: asnmap -a {target} -o {output}
+  ip: asnmap -i {target} -o {output}
+  json: asnmap -d {target} -json -o {output}

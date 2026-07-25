@@ -1,0 +1,14 @@
+name: masscan2
+description: Mass IP port scanner with banner grab
+author: robertdavidgraham
+category: scanning
+default_cmd: masscan {target} -p22,80,443,8080 --banners --rate=1000 -oJ {output}
+commands:
+  web: masscan {target} -p80,443,8080,8443,9090 --rate=1000 -oJ {output}
+  db: masscan {target} -p3306,5432,27017,6379 --rate=1000 -oJ {output}
+  all: masscan {target} -p1-65535 --rate=10000 -oJ {output}
+tools:
+- masscan
+install:
+  apt: apt install -y masscan
+  brew: brew install masscan

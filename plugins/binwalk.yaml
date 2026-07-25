@@ -1,0 +1,15 @@
+name: binwalk
+description: Firmware analysis and extraction tool
+author: reFirmLabs
+category: forensics
+default_cmd: binwalk -e {target} -o {output}
+commands:
+  analyze: binwalk {target}
+  extract: binwalk -Me {target} -o {output}
+  signature: binwalk -W {target}
+tools:
+- binwalk
+install:
+  apt: apt install -y binwalk
+  pip: pip install binwalk
+  brew: brew install binwalk

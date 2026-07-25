@@ -1,0 +1,13 @@
+name: massdns
+description: High-performance DNS stub resolver
+author: blechschmidt
+category: recon
+default_cmd: massdns -r /etc/resolv.conf -t A -o S {target} -w {output}
+commands:
+  aaaa: massdns -r /etc/resolv.conf -t AAAA -o S {target} -w {output}
+  mx: massdns -r /etc/resolv.conf -t MX -o S {target} -w {output}
+tools:
+- massdns
+install:
+  apt: apt install -y massdns
+  brew: brew install massdns

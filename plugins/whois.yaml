@@ -1,0 +1,11 @@
+name: whois
+description: Domain registration and ownership lookup
+author: arin
+category: recon
+default_cmd: whois {target}
+commands: {}
+tools:
+- whois
+install:
+  apt: apt install -y whois
+  brew: brew install whois

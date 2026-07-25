@@ -1,0 +1,11 @@
+name: nbtscan
+description: NetBIOS name server scanner
+author: nbtscan
+category: network
+tools:
+- nbtscan
+install:
+  apt: apt install -y nbtscan
+default_cmd: nbtscan {target}
+commands:
+  range: nbtscan -r {target}

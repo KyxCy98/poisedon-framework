@@ -1,0 +1,12 @@
+name: puredns
+description: Fast domain resolver and bruteforcer
+author: d3mondev
+category: recon
+default_cmd: puredns resolve {target} -o {output}
+commands:
+  bruteforce: puredns bruteforce /usr/share/wordlists/subdomains.txt {target} -o {output}
+  wildcard: puredns resolve {target} --wildcard-batch -o {output}
+tools:
+- puredns
+install:
+  go: go install github.com/d3mondev/puredns/v2@latest

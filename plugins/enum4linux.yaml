@@ -1,0 +1,15 @@
+name: enum4linux
+description: Windows/Samba enumeration tool
+author: portcullis
+category: recon
+default_cmd: enum4linux -a {target}
+commands:
+  users: enum4linux -U {target}
+  shares: enum4linux -S {target}
+  password: enum4linux -P {target}
+  groups: enum4linux -G {target}
+tools:
+- enum4linux
+install:
+  apt: apt install -y enum4linux
+  brew: brew install enum4linux

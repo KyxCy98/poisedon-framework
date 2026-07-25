@@ -1,0 +1,13 @@
+name: semgrep
+description: Static analysis and code security scanning
+author: semgrep
+category: vuln
+default_cmd: semgrep scan --config auto {target} --output {output}
+commands:
+  cwe: semgrep scan --config p/cwe-top-25 {target} --output {output}
+  owasp: semgrep scan --config p/owasp-top-ten {target} --output {output}
+tools:
+- semgrep
+install:
+  pip: pip install semgrep
+  brew: brew install semgrep

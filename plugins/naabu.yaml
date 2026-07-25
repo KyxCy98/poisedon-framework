@@ -1,0 +1,14 @@
+name: naabu
+description: Fast port scanner focused on accuracy
+author: projectdiscovery
+category: scanning
+default_cmd: naabu -host {target} -o {output}
+commands:
+  top100: naabu -host {target} -top-ports 100 -o {output}
+  full: naabu -host {target} -p - -o {output}
+  cdn: naabu -host {target} -exclude-cdn -o {output}
+tools:
+- naabu
+install:
+  go: go install -v github.com/projectdiscovery/naabu/v2/cmd/naabu@latest
+  brew: brew install naabu

@@ -1,0 +1,14 @@
+name: metasploit
+description: Metasploit exploitation framework console
+author: rapid7
+category: exploit
+default_cmd: msfconsole -q -x 'search {target}; exit'
+commands:
+  console: msfconsole -q
+  search: msfconsole -q -x 'search {target}; exit'
+  resource: msfconsole -q -r {target}
+tools:
+- msfconsole
+install:
+  apt: apt install -y metasploit-framework
+  brew: brew install metasploit

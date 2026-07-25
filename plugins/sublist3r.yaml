@@ -1,0 +1,14 @@
+name: sublist3r
+description: Fast subdomain enumeration toolkit
+author: aboul3la
+category: recon
+default_cmd: sublist3r -d {target} -o {output}
+commands:
+  bruteforce: sublist3r -d {target} -b -o {output}
+  ports: sublist3r -d {target} -p 80,443,8080
+tools:
+- sublist3r
+install:
+  pip: pip install sublist3r
+  git: git clone https://github.com/aboul3la/Sublist3r.git /opt/Sublist3r && pip install
+    -r /opt/Sublist3r/requirements.txt

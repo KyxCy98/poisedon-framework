@@ -1,0 +1,15 @@
+name: dirsearch
+description: Advanced web path scanner
+author: maurosoria
+category: fuzzing
+default_cmd: dirsearch -u {target} -o {output}
+commands:
+  ext: dirsearch -u {target} -e php,asp,js -o {output}
+  recursive: dirsearch -u {target} -r -o {output}
+  full: dirsearch -u {target} -r -e php,asp,js,txt -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt
+    -o {output}
+tools:
+- dirsearch
+install:
+  pip: pip install dirsearch
+  brew: brew install dirsearch

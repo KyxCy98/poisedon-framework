@@ -1,0 +1,18 @@
+name: nmap
+description: Network discovery and security scanning
+author: nmap
+category: scanning
+default_cmd: nmap -sV -sC -oN {output} {target}
+commands:
+  quick: nmap -T4 -F -oN {output} {target}
+  full: nmap -p- -sV -sC -oN {output} {target}
+  top1000: nmap --top-ports 1000 -sV -oN {output} {target}
+  udp: nmap -sU --top-ports 100 -oN {output} {target}
+  os: nmap -O --osscan-guess -oN {output} {target}
+  scripts: nmap -sC -sV --script vuln -oN {output} {target}
+  all: nmap -p- -sV -sC -O -oN {output} {target}
+tools:
+- nmap
+install:
+  apt: apt install -y nmap
+  brew: brew install nmap

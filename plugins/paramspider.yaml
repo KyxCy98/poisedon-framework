@@ -1,0 +1,14 @@
+name: paramspider
+description: Discover URL parameters for web fuzzing
+author: devanshbatham
+category: web
+default_cmd: paramspider -d {target} -o {output}
+commands:
+  high: paramspider -d {target} -l high -o {output}
+  reflected: paramspider -d {target} --reflected -o {output}
+tools:
+- paramspider
+install:
+  pip: pip install paramspider
+  git: git clone https://github.com/devanshbatham/ParamSpider.git /opt/ParamSpider
+    && pip install -r /opt/ParamSpider/requirements.txt

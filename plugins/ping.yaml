@@ -1,0 +1,13 @@
+name: ping
+description: ICMP echo request for host discovery
+author: iputils
+category: network
+default_cmd: ping -c 4 {target}
+commands:
+  flood: ping -f -c 100 {target}
+  count: ping -c {extra} {target}
+tools:
+- ping
+install:
+  apt: apt install -y iputils-ping
+  brew: brew install iputils

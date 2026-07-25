@@ -1,0 +1,14 @@
+name: jq
+description: JSON processor and query tool
+author: stedolan
+category: utility
+tools:
+- jq
+install:
+  apt: apt install -y jq
+  brew: brew install jq
+default_cmd: cat {target} | jq '.'
+commands:
+  filter: cat {target} | jq '{extra}'
+  pretty: cat {target} | jq '.'
+  keys: cat {target} | jq 'keys'

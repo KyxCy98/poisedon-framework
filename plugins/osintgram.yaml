@@ -1,0 +1,10 @@
+name: osintgram
+description: Instagram OSINT tool
+author: Datalux
+category: osint
+tools:
+- osintgram
+install:
+  git: git clone https://github.com/Datalux/Osintgram.git /opt/Osintgram
+default_cmd: python3 /opt/Osintgram/main.py --target {target}
+commands: {}

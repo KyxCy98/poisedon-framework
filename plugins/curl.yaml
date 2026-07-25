@@ -1,0 +1,17 @@
+name: curl
+description: HTTP client for data transfer and API testing
+author: curl
+category: network
+default_cmd: curl -s -I {target}
+commands:
+  headers: curl -s -I -L {target}
+  body: curl -s -L {target}
+  post: curl -s -X POST -d '{extra}' {target}
+  json: 'curl -s -H ''Content-Type: application/json'' -d ''{extra}'' {target}'
+  cookies: curl -s -c cookies.txt -b cookies.txt {target}
+  proxy: curl -s --proxy http://{extra} {target}
+tools:
+- curl
+install:
+  apt: apt install -y curl
+  brew: brew install curl

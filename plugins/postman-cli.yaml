@@ -1,0 +1,12 @@
+name: postman-cli
+description: Postman API client CLI
+author: postman
+category: api
+tools:
+- postman
+install:
+  npm: npm install -g newman
+default_cmd: newman run {target} -o {output}
+commands:
+  collection: newman run {target} --reporters cli,json --reporter-json-export {output}
+  env: newman run {target} -e {extra} -o {output}

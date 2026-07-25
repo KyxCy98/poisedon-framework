@@ -1,0 +1,13 @@
+name: peepdf
+description: PDF analysis tool for security research
+author: peepdf
+category: forensics
+tools:
+- peepdf
+install:
+  pip: pip install peepdf
+default_cmd: peepdf {target}
+commands:
+  extract: peepdf -e {target}
+  stats: peepdf -f {target}
+  json: peepdf -j {target}

@@ -1,0 +1,14 @@
+name: prowler
+description: AWS security assessment and auditing tool
+author: prowler
+category: cloud
+default_cmd: prowler -o {output}
+commands:
+  check: prowler -o {output} -c {extra}
+  mfa: prowler -o {output} -g mfa
+  cis: prowler -o {output} -g cis
+tools:
+- prowler
+install:
+  pip: pip install prowler
+  brew: brew install prowler

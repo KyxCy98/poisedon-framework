@@ -1,0 +1,13 @@
+name: dnsenum
+description: DNS enumeration utility
+author: fwaeytens
+category: recon
+default_cmd: dnsenum {target}
+commands:
+  full: dnsenum --enum {target}
+  threads: dnsenum --threads 10 {target}
+tools:
+- dnsenum
+install:
+  apt: apt install -y dnsenum
+  brew: brew install dnsenum

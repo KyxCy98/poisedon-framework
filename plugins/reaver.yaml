@@ -1,0 +1,13 @@
+name: reaver
+description: WPS PIN attack tool
+author: t6x
+category: wireless
+default_cmd: sudo reaver -i {target} -b {extra} -vv
+commands:
+  pixie: sudo reaver -i {target} -b {extra} -K 1 -vv
+  brute: sudo reaver -i {target} -b {extra} -vv -p 12345670
+tools:
+- reaver
+install:
+  apt: apt install -y reaver
+  brew: brew install reaver

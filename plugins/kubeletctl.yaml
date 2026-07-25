@@ -1,0 +1,13 @@
+name: kubeletctl
+description: Kubernetes kubelet API scanning tool
+author: cyberark
+category: cloud
+tools:
+- kubeletctl
+install:
+  go: go install github.com/cyberark/kubeletctl@latest
+default_cmd: kubeletctl -s {target} pods
+commands:
+  scan: kubeletctl -s {target} scanning kubelets
+  exec: kubeletctl -s {target} exec {extra}
+  info: kubeletctl -s {target} info

@@ -1,0 +1,13 @@
+name: nikto
+description: Web server vulnerability scanner
+author: sullo
+category: vuln
+default_cmd: nikto -h {target} -o {output}
+commands:
+  ssl: nikto -h {target} -ssl -o {output}
+  full: nikto -h {target} -C all -o {output}
+tools:
+- nikto
+install:
+  apt: apt install -y nikto
+  brew: brew install nikto

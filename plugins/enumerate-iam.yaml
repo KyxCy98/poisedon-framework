@@ -1,0 +1,10 @@
+name: enumerate-iam
+description: AWS IAM permission enumeration tool
+author: andresriancho
+category: cloud
+tools:
+- enumerate-iam
+install:
+  pip: pip install enumerate-iam
+default_cmd: enumerate-iam --access-key {target} --secret-key {extra}
+commands: {}

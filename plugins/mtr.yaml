@@ -1,0 +1,14 @@
+name: mtr
+description: Network diagnostic tool combining traceroute and ping
+author: mtr
+category: network
+default_cmd: mtr -rw {target} -o {output}
+commands:
+  report: mtr -rw {target}
+  tcp: mtr -rw -T -P {extra} {target}
+  udp: mtr -rw -u -P {extra} {target}
+tools:
+- mtr
+install:
+  apt: apt install -y mtr
+  brew: brew install mtr

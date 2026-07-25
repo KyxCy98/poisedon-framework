@@ -1,0 +1,14 @@
+name: whatweb
+description: Next-generation web scanner identifying technologies
+author: urbanadventurer
+category: web
+default_cmd: whatweb -v {target}
+commands:
+  quick: whatweb --color=never {target}
+  aggressive: whatweb -a 3 {target}
+  json: whatweb --log-json={output} {target}
+tools:
+- whatweb
+install:
+  apt: apt install -y whatweb
+  brew: brew install whatweb

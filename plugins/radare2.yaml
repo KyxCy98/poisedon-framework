@@ -1,0 +1,16 @@
+name: radare2
+description: Reverse engineering and binary analysis framework
+author: radareorg
+category: re
+tools:
+- r2
+install:
+  apt: apt install -y radare2
+  brew: brew install radare2
+default_cmd: r2 -q -c 'aaa; afl' {target}
+commands:
+  info: r2 -q -c 'iI' {target}
+  strings: r2 -q -c 'izz' {target}
+  functions: r2 -q -c 'aaa; afl' {target}
+  imports: r2 -q -c 'ii' {target}
+  entries: r2 -q -c 'ie' {target}

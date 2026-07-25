@@ -1,0 +1,14 @@
+name: smbclient
+description: SMB/CIFS client for file share access
+author: samba
+category: recon
+default_cmd: smbclient -L //{target} -N
+commands:
+  list: smbclient -L //{target} -N
+  connect: smbclient //{target}/{extra} -N
+  anon: smbclient //{target}/{extra} -U '' -N
+tools:
+- smbclient
+install:
+  apt: apt install -y smbclient
+  brew: brew install smbclient

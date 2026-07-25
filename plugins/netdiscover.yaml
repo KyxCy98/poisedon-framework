@@ -1,0 +1,12 @@
+name: netdiscover
+description: Network discovery and ARP scanning tool
+author: netdiscover
+category: network
+tools:
+- netdiscover
+install:
+  apt: apt install -y netdiscover
+default_cmd: sudo netdiscover -r {target}
+commands:
+  passive: sudo netdiscover -p
+  file: sudo netdiscover -r {target} -i {extra}

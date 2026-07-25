@@ -1,0 +1,13 @@
+name: notify
+description: Send notifications to various services
+author: projectdiscovery
+category: web
+tools:
+- notify
+install:
+  go: go install -v github.com/projectdiscovery/notify/cmd/notify@latest
+default_cmd: echo {target} | notify
+commands:
+  slack: echo {target} | notify -provider slack
+  discord: echo {target} | notify -provider discord
+  telegram: echo {target} | notify -provider telegram

@@ -1,0 +1,14 @@
+name: exiftool
+description: Read and write metadata information in files
+author: exiftool
+category: forensics
+default_cmd: exiftool {target}
+commands:
+  json: exiftool -json {target} -o {output}
+  all: exiftool -a -u -g1 {target}
+  strip: exiftool -all= {target}
+tools:
+- exiftool
+install:
+  apt: apt install -y libimage-exiftool-perl
+  brew: brew install exiftool

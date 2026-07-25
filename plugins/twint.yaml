@@ -1,0 +1,16 @@
+name: twint
+description: Twitter OSINT and scraping tool
+author: twintproject
+category: osint
+default_cmd: twint -u {target} -o {output}
+commands:
+  search: twint -s {target} -o {output}
+  followers: twint -u {target} --followers -o {output}
+  following: twint -u {target} --following -o {output}
+  favorites: twint -u {target} --favorites -o {output}
+tools:
+- twint
+install:
+  pip: pip install twint
+  git: git clone https://github.com/twintproject/twint.git /opt/twint && pip install
+    -r /opt/twint/requirements.txt

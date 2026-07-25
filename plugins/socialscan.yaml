@@ -1,0 +1,10 @@
+name: socialscan
+description: Email and username OSINT checker
+author: iojw
+category: osint
+tools:
+- socialscan
+install:
+  pip: pip install socialscan
+default_cmd: socialscan {target}
+commands: {}

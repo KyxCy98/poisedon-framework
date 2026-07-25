@@ -1,0 +1,13 @@
+name: unfurl
+description: Pull out bits of URLs and extract information
+author: tomnomnom
+category: web
+tools:
+- unfurl
+install:
+  go: go install github.com/tomnomnom/unfurl@latest
+default_cmd: echo {target} | unfurl format %s
+commands:
+  domains: echo {target} | unfurl domains
+  paths: echo {target} | unfurl paths
+  format: echo {target} | unfurl format %s

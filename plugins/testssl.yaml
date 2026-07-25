@@ -1,0 +1,14 @@
+name: testssl
+description: SSL/TLS configuration tester
+author: drwetter
+category: crypto
+default_cmd: testssl --quiet {target}
+commands:
+  html: testssl --html {target}
+  full: testssl --full {target}
+  cve: testssl --cve-per-year {target}
+tools:
+- testssl
+install:
+  apt: apt install -y testssl.sh
+  brew: brew install testssl

@@ -1,0 +1,13 @@
+name: rustscan
+description: Fast port scanner written in Rust
+author: rustscan
+category: scanning
+default_cmd: rustscan -a {target} -o {output}
+commands:
+  scripts: rustscan -a {target} --scripts -- -sV
+  full: rustscan -a {target} -p 1-65535 -o {output}
+tools:
+- rustscan
+install:
+  apt: apt install -y rustscan
+  brew: brew install rustscan

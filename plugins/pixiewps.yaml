@@ -1,0 +1,10 @@
+name: pixiewps
+description: WPS offline PIN brute-force tool
+author: wiire
+category: wireless
+tools:
+- pixiewps
+install:
+  apt: apt install -y pixiewps
+default_cmd: pixiewps --eapol {target} --pke {extra}
+commands: {}

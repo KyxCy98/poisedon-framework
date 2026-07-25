@@ -1,0 +1,13 @@
+name: wapiti
+description: Web application vulnerability scanner
+author: wapiti
+category: vuln
+tools:
+- wapiti
+install:
+  pip: pip install wapiti3
+default_cmd: wapiti -u {target} -o {output}
+commands:
+  module: wapiti -u {target} -m {extra} -o {output}
+  attack: wapiti -u {target} --attack -o {output}
+  detailed: wapiti -u {target} -v 2 -o {output}

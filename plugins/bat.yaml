@@ -1,0 +1,14 @@
+name: bat
+description: Cat with syntax highlighting and git integration
+author: sharkdp
+category: utility
+tools:
+- bat
+install:
+  apt: apt install -y bat
+  brew: brew install bat
+default_cmd: bat {target}
+commands:
+  line: bat -n {target}
+  lang: bat -l {extra} {target}
+  pipe: cat {target} | bat

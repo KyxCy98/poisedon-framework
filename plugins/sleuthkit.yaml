@@ -1,0 +1,15 @@
+name: sleuthkit
+description: Forensic analysis toolkit for disk images
+author: sleuthkit
+category: forensics
+tools:
+- fls
+install:
+  apt: apt install -y sleuthkit
+default_cmd: fls -r {target}
+commands:
+  ls: fls -r {target}
+  cat: icat {target} {extra}
+  stat: istat {target} {extra}
+  mmls: mmls {target}
+  fsstat: fsstat {target}

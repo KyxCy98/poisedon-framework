@@ -1,0 +1,12 @@
+name: phoneinfoga
+description: Phone number OSINT and investigation
+author: sundowndev
+category: osint
+tools:
+- phoneinfoga
+install:
+  go: go install github.com/sundowndev/phoneinfoga/v2@latest
+default_cmd: phoneinfoga scan -n {target}
+commands:
+  recon: phoneinfoga scan -n {target} -s any
+  serve: phoneinfoga serve -p 8080

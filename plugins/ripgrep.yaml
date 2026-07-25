@@ -1,0 +1,14 @@
+name: ripgrep
+description: Line-oriented search tool with regex support
+author: BurntSushi
+category: utility
+tools:
+- rg
+install:
+  apt: apt install -y ripgrep
+  brew: brew install ripgrep
+default_cmd: rg '{target}' {extra}
+commands:
+  case: rg -i '{target}' {extra}
+  count: rg -c '{target}' {extra}
+  context: rg -C 3 '{target}' {extra}

@@ -1,0 +1,14 @@
+name: nikto2
+description: Web server scanner with SSL and IDS evasion
+author: sullo
+category: vuln
+default_cmd: nikto -h {target} -ssl -Format html -o {output}
+commands:
+  evasion: nikto -h {target} -evasion 1 -o {output}
+  tuning: nikto -h {target} -T 123 -o {output}
+  port: nikto -h {target} -p {extra} -o {output}
+tools:
+- nikto
+install:
+  apt: apt install -y nikto
+  brew: brew install nikto

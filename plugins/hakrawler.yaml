@@ -1,0 +1,12 @@
+name: hakrawler
+description: Simple fast web crawler
+author: hakluke
+category: web
+default_cmd: echo {target} | hakrawler
+commands:
+  deep: echo {target} | hakrawler -d 3
+  subs: echo {target} | hakrawler -subs
+tools:
+- hakrawler
+install:
+  go: go install github.com/hakluke/hakrawler@latest

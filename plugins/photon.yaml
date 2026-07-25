@@ -1,0 +1,15 @@
+name: photon
+description: Incredibly fast web crawler for OSINT
+author: s0md3v
+category: web
+default_cmd: photon -u {target} -o {output}
+commands:
+  deep: photon -u {target} -l 3 -o {output}
+  cookies: photon -u {target} -c --cookie {extra} -o {output}
+  regex: photon -u {target} --regex -o {output}
+tools:
+- photon
+install:
+  pip: pip install photon
+  git: git clone https://github.com/s0md3v/Photon.git /opt/Photon && pip install -r
+    /opt/Photon/requirements.txt

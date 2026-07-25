@@ -1,0 +1,10 @@
+name: wuzz
+description: Interactive HTTP fuzzer for API testing
+author: asciimoo
+category: api
+tools:
+- wuzz
+install:
+  go: go install github.com/asciimoo/wuzz@latest
+default_cmd: wuzz {target}
+commands: {}

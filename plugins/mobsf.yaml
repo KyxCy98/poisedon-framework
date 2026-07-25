@@ -1,0 +1,14 @@
+name: mobsf
+description: Mobile security framework for APK/iPA analysis
+author: MobSF
+category: mobile
+default_cmd: mobsf scan --source {target} --json -o {output}
+commands:
+  apk: mobsf scan --source {target} --scan-type apk -o {output}
+  ipa: mobsf scan --source {target} --scan-type ipa -o {output}
+  api: curl -F file=@{target} http://localhost:8000/api/v1/upload
+tools:
+- mobsf
+install:
+  pip: pip install mobsf
+  docker: docker pull opensecurity/mobile-security-framework-mobsf

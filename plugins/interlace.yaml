@@ -1,0 +1,12 @@
+name: interlace
+description: Multi-threaded command execution tool
+author: codingo
+category: web
+tools:
+- interlace
+install:
+  pip: pip install interlace
+default_cmd: interlace -t {target} -c 'nmap -sV _target_' -o {output}
+commands:
+  threads: interlace -t {target} -c '_cmd_' -th 50 -o {output}
+  file: interlace -tL {target} -c '_cmd_' -o {output}

@@ -1,0 +1,11 @@
+name: dc3dd
+description: Enhanced disk imaging and data wiping tool
+author: dc3
+category: forensics
+tools:
+- dc3dd
+install:
+  apt: apt install -y dc3dd
+default_cmd: dc3dd if={target} of={output} hash=sha256
+commands:
+  verify: dc3dd if={target} of={output} hash=sha256 hlog={output}.hash

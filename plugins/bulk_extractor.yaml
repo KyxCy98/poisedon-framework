@@ -1,0 +1,10 @@
+name: bulk_extractor
+description: High-performance forensic data extraction
+author: simsong
+category: forensics
+tools:
+- bulk_extractor
+install:
+  apt: apt install -y bulk-extractor
+default_cmd: bulk_extractor {target} -o {output}
+commands: {}

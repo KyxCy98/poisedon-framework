@@ -1,0 +1,10 @@
+name: waybackurls
+description: Fetch archived URLs from Wayback Machine
+author: tomnomnom
+category: web
+default_cmd: echo {target} | waybackurls
+commands: {}
+tools:
+- waybackurls
+install:
+  go: go install github.com/tomnomnom/waybackurls@latest

@@ -1,0 +1,15 @@
+name: bloodhound
+description: Active Directory enumeration and visualization
+author: bloodhound
+category: exploit
+default_cmd: bloodhound-python -d {target} -c All -ns {extra} -o {output}
+commands:
+  dc: bloodhound-python -d {target} -u {extra} -p 'Password1' -gc {target} -c All
+    -ns {target} -o {output}
+  ldap: bloodhound-python -d {target} -u {extra} -p 'Password1' -c ACL,ObjectProps
+    -o {output}
+tools:
+- bloodhound-python
+install:
+  pip: pip install bloodhound
+  apt: apt install -y bloodhound

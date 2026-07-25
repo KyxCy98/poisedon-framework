@@ -1,0 +1,12 @@
+name: holehe
+description: 'Email OSINT: check email usage across services'
+author: megadose
+category: osint
+default_cmd: holehe {target}
+commands:
+  only: holehe {target} --only-used
+  'no': holehe {target} --no-color
+tools:
+- holehe
+install:
+  pip: pip install holehe

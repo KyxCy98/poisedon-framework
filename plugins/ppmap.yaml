@@ -1,0 +1,10 @@
+name: ppmap
+description: Prototype pollution vulnerability scanner
+author: kleiton0x00
+category: web
+tools:
+- ppmap
+install:
+  go: go install github.com/kleiton0x00/ppmap@latest
+default_cmd: ppmap -u {target} -o {output}
+commands: {}

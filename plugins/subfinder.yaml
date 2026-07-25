@@ -1,0 +1,15 @@
+name: subfinder
+description: Passive subdomain discovery using multiple sources
+author: projectdiscovery
+category: recon
+default_cmd: subfinder -d {target} -o {output}
+commands:
+  all: subfinder -d {target} -all -o {output}
+  silent: subfinder -d {target} -silent -o {output}
+  recursive: subfinder -d {target} -recursive -o {output}
+tools:
+- subfinder
+install:
+  apt: apt install -y subfinder
+  go: go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
+  brew: brew install subfinder

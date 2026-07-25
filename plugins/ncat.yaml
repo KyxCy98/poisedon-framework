@@ -1,0 +1,14 @@
+name: ncat
+description: Improved netcat with SSL and proxy support
+author: nmap
+category: network
+default_cmd: ncat -v {target} {extra}
+commands:
+  listen: ncat -lvnp {extra}
+  ssl: ncat --ssl {target} {extra}
+  proxy: ncat --proxy {extra} {target} 80
+tools:
+- ncat
+install:
+  apt: apt install -y ncat
+  brew: brew install ncat

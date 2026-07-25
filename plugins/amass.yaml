@@ -1,0 +1,16 @@
+name: amass
+description: In-depth attack surface mapping and asset discovery
+author: owasp
+category: recon
+default_cmd: amass enum -d {target} -o {output}
+commands:
+  passive: amass enum -passive -d {target}
+  active: amass enum -active -d {target} -o {output}
+  intel: amass intel -whois -d {target}
+  track: amass track -d {target}
+tools:
+- amass
+install:
+  apt: apt install -y amass
+  go: go install -v github.com/owasp-amass/amass/v4/...@master
+  brew: brew install amass

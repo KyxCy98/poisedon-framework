@@ -1,0 +1,16 @@
+name: httpx
+description: HTTP probe toolkit for web reconnaissance
+author: projectdiscovery
+category: web
+default_cmd: httpx -u {target} -sc -cl -title -o {output}
+commands:
+  probe: httpx -u {target} -sc -cl -title -server -o {output}
+  tech: httpx -u {target} -tech-detect -o {output}
+  cdn: httpx -u {target} -cdn -o {output}
+  status: httpx -u {target} -sc -o {output}
+  screenshot: httpx -u {target} -screenshot -o {output}
+tools:
+- httpx
+install:
+  go: go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest
+  brew: brew install httpx

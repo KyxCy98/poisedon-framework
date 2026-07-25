@@ -1,0 +1,14 @@
+name: uncover
+description: Search exposed endpoints across search engines
+author: projectdiscovery
+category: web
+tools:
+- uncover
+install:
+  go: go install -v github.com/projectdiscovery/uncover/cmd/uncover@latest
+default_cmd: uncover -q '{target}' -o {output}
+commands:
+  shodan: uncover -q '{target}' -e shodan -o {output}
+  censys: uncover -q '{target}' -e censys -o {output}
+  fofa: uncover -q '{target}' -e fofa -o {output}
+  all: uncover -q '{target}' -e shodan,censys,fofa -o {output}

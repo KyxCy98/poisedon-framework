@@ -1,0 +1,13 @@
+name: pacu
+description: AWS exploitation framework
+author: rhinosecuritylabs
+category: cloud
+default_cmd: pacu --set-keys {target}
+commands:
+  import: pacu --import-collection {target}
+  list: pacu --list-categories
+  exec: pacu --exec {extra}
+tools:
+- pacu
+install:
+  pip: pip install pacu

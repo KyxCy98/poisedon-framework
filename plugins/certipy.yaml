@@ -1,0 +1,14 @@
+name: certipy
+description: Active Directory Certificate Services exploitation
+author: ly4k
+category: exploit
+tools:
+- certipy
+install:
+  pip: pip install certipy-ad
+default_cmd: certipy find -u {extra}@{target} -dc-ip {target} -o {output}
+commands:
+  auth: certipy auth -pfx {extra} -dc-ip {target}
+  req: certipy req -u {extra}@{target} -ca CA-SERVER -template ESC1 -o {output}
+  find: certipy find -u {extra}@{target} -dc-ip {target} -o {output}
+  shadow: certipy shadow -u {extra}@{target} -dc-ip {target} -o {output}

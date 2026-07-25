@@ -1,0 +1,13 @@
+name: s3scanner
+description: Amazon S3 bucket enumeration and discovery
+author: sa7mon
+category: cloud
+default_cmd: s3scanner scan -bucket {target} -o {output}
+commands:
+  list: s3scanner scan -bucket {target} -list -o {output}
+  check: s3scanner scan -bucket {target} -o {output}
+  dump: s3scanner scan -bucket {target} -dump -o {output}
+tools:
+- s3scanner
+install:
+  go: go install github.com/sa7mon/s3scanner@latest

@@ -1,0 +1,12 @@
+name: kubescape
+description: Kubernetes security compliance scanner
+author: armosec
+category: cloud
+tools:
+- kubescape
+install:
+  brew: brew install kubescape
+default_cmd: kubescape scan --kubeconfig {target} -o {output}
+commands:
+  framework: kubescape scan --kubeconfig {target} --framework nsa -o {output}
+  cis: kubescape scan --kubeconfig {target} --framework cis -o {output}

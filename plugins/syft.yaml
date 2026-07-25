@@ -1,0 +1,12 @@
+name: syft
+description: SBOM (Software Bill of Materials) generator
+author: anchore
+category: cloud
+tools:
+- syft
+install:
+  brew: brew install syft
+default_cmd: syft {target} -o {output}
+commands:
+  dir: syft dir:{target} -o {output}
+  json: syft {target} -o json --output {output}

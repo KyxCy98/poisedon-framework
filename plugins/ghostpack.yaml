@@ -1,0 +1,13 @@
+name: ghostpack
+description: Active Directory exploitation toolkit
+author: rvrsh3ll
+category: exploit
+tools:
+- SharpView.exe
+install:
+  git: git clone https://github.com/rvrsh3ll/SharpCollection.git /opt/SharpCollection
+default_cmd: wine /opt/SharpCollection/SharpView.exe
+commands:
+  sharphound: wine /opt/SharpCollection/SharpHound.exe -c All -d {target}
+  seatbelt: wine /opt/SharpCollection/Seatbelt.exe -group=all
+  sharpup: wine /opt/SharpCollection/SharpUp.exe audit

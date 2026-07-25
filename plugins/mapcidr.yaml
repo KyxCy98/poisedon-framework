@@ -1,0 +1,13 @@
+name: mapcidr
+description: CIDR range expansion and IP mapping
+author: projectdiscovery
+category: web
+tools:
+- mapcidr
+install:
+  go: go install -v github.com/projectdiscovery/mapcidr/cmd/mapcidr@latest
+default_cmd: mapcidr -cidr {target} -o {output}
+commands:
+  aggregate: mapcidr -il {target} -o {output}
+  shrink: mapcidr -cl {target} -o {output}
+  octets: mapcidr -cidr {target} -o {output}

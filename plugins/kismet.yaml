@@ -1,0 +1,12 @@
+name: kismet
+description: Wireless network detector and sniffer
+author: kismet
+category: wireless
+tools:
+- kismet
+install:
+  apt: apt install -y kismet
+default_cmd: sudo kismet -c {target}:0
+commands:
+  server: sudo kismet -c {target}:0 --daemonize
+  client: kismet_client

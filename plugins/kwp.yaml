@@ -1,0 +1,10 @@
+name: kwp
+description: Keyboard walk pattern wordlist generator
+author: kwp
+category: password
+tools:
+- kwp
+install:
+  go: go install github.com/kwp@latest
+default_cmd: kwp -o {output}
+commands: {}

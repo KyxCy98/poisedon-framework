@@ -1,0 +1,13 @@
+name: foremost
+description: File carving and data recovery tool
+author: foremost
+category: forensics
+default_cmd: foremost -i {target} -o {output}
+commands:
+  types: foremost -i {target} -t {extra} -o {output}
+  verbose: foremost -v -i {target} -o {output}
+tools:
+- foremost
+install:
+  apt: apt install -y foremost
+  brew: brew install foremost

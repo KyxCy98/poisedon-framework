@@ -1,0 +1,12 @@
+name: vulnx
+description: Vulnerability intelligence search (cve, domain, query)
+author: projectdiscovery
+default_cmd: vulnx search {target}
+commands:
+  cve: vulnx id {target}
+  domain: vulnx search domain:{target}
+  query: vulnx search {target}
+tools:
+- vulnx
+install:
+  go: go install -v github.com/projectdiscovery/vulnx/cmd/vulnx@latest

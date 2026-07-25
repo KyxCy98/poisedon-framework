@@ -1,0 +1,12 @@
+name: metagoofil
+description: Metadata extraction from public documents
+author: laramies
+category: osint
+tools:
+- metagoofil
+install:
+  pip: pip install metagoofil
+default_cmd: metagoofil -d {target} -t pdf,doc,xls -o {output}
+commands:
+  ext: metagoofil -d {target} -t {extra} -o {output}
+  limit: metagoofil -d {target} -l 100 -o {output}

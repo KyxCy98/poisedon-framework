@@ -1,0 +1,13 @@
+name: zap
+description: OWASP ZAP web security scanner
+author: zaproxy
+category: vuln
+tools:
+- zap-cli
+install:
+  pip: pip install zap-cli
+default_cmd: zap-cli quick-scan -sc -o {output} {target}
+commands:
+  spider: zap-cli spider {target}
+  scan: zap-cli active-scan {target}
+  report: zap-cli report -o {output} -f html

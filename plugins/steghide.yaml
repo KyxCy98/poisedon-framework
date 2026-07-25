@@ -1,0 +1,14 @@
+name: steghide
+description: Steganography tool for hiding data in images/audio
+author: steghide
+category: forensics
+default_cmd: steghide extract -sf {target}
+commands:
+  embed: steghide embed -cf {target} -ef {extra}
+  info: steghide info {target}
+  pass: steghide extract -sf {target} -p {extra}
+tools:
+- steghide
+install:
+  apt: apt install -y steghide
+  brew: brew install steghide

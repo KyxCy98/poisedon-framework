@@ -1,0 +1,14 @@
+name: findomain
+description: Cross-platform subdomain enumerator
+author: Findomain
+category: recon
+default_cmd: findomain -t {target} -u {output}
+commands:
+  resolve: findomain -t {target} -r -u {output}
+  threads: findomain -t {target} --threads 50 -u {output}
+tools:
+- findomain
+install:
+  apt: apt install -y findomain
+  cargo: cargo install findomain
+  brew: brew install findomain

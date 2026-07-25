@@ -1,0 +1,10 @@
+name: docker-bench
+description: Docker CIS benchmark security assessment
+author: docker
+category: container
+tools:
+- docker-bench-security
+install:
+  git: git clone https://github.com/docker/docker-bench-security.git /opt/docker-bench
+default_cmd: sudo sh /opt/docker-bench/docker-bench-security.sh -o {output}
+commands: {}
