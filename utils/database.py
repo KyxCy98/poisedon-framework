@@ -102,6 +102,13 @@ def target_add(workspace, target):
     db.commit()
     log(workspace, "INFO", "target", f"Target added: {target}")
 
+def targets_import(workspace, values):
+    db = get_db(workspace)
+    rows = [(v,) for v in values if v]
+    db.executemany("INSERT INTO targets (target) VALUES (?)", rows)
+    db.commit()
+    log(workspace, "INFO", "target", f"Imported {len(rows)} targets")
+
 def target_clear(workspace):
     db = get_db(workspace)
     db.execute("DELETE FROM targets")

@@ -3,6 +3,7 @@ description: High-performance DNS stub resolver
 author: blechschmidt
 category: recon
 default_cmd: massdns -r /etc/resolv.conf -t A -o S {target} -w {output}
+mass_cmd: cat {targets_file} | massdns -r /etc/resolv.conf -t A -o S -w {output}
 commands:
   aaaa: massdns -r /etc/resolv.conf -t AAAA -o S {target} -w {output}
   mx: massdns -r /etc/resolv.conf -t MX -o S {target} -w {output}

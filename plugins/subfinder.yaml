@@ -3,6 +3,7 @@ description: Passive subdomain discovery using multiple sources
 author: projectdiscovery
 category: recon
 default_cmd: subfinder -d {target} -o {output}
+mass_cmd: subfinder -dL {targets_file} -o {output}
 commands:
   all: subfinder -d {target} -all -o {output}
   silent: subfinder -d {target} -silent -o {output}

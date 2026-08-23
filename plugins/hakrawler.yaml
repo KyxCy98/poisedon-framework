@@ -3,6 +3,7 @@ description: Simple fast web crawler
 author: hakluke
 category: web
 default_cmd: echo {target} | hakrawler
+mass_cmd: cat {targets_file} | hakrawler -o {output}
 commands:
   deep: echo {target} | hakrawler -d 3
   subs: echo {target} | hakrawler -subs

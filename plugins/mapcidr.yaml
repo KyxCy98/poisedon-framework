@@ -7,6 +7,7 @@ tools:
 install:
   go: go install -v github.com/projectdiscovery/mapcidr/cmd/mapcidr@latest
 default_cmd: mapcidr -cidr {target} -o {output}
+mass_cmd: mapcidr -cl {targets_file} -o {output}
 commands:
   aggregate: mapcidr -il {target} -o {output}
   shrink: mapcidr -cl {target} -o {output}

@@ -7,6 +7,7 @@ tools:
 install:
   go: go install github.com/infosec-au/crlfuzz@latest
 default_cmd: crlfuzz -u {target} -o {output}
+mass_cmd: crlfuzz -l {targets_file} -o {output}
 commands:
   verbose: crlfuzz -u {target} -v -o {output}
   threads: crlfuzz -u {target} -t 50 -o {output}

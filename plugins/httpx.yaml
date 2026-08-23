@@ -3,6 +3,7 @@ description: HTTP probe toolkit for web reconnaissance
 author: projectdiscovery
 category: web
 default_cmd: httpx -u {target} -sc -cl -title -o {output}
+mass_cmd: httpx -l {targets_file} -sc -cl -title -o {output}
 commands:
   probe: httpx -u {target} -sc -cl -title -server -o {output}
   tech: httpx -u {target} -tech-detect -o {output}

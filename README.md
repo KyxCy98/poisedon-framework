@@ -70,6 +70,7 @@ It is designed for:
 | **Smart Installation** | Detects missing tools and offers to install via apt/go/pip/brew |
 | **Dynamic Prompt** | Shows active module: `[poseidon][nmap]>` |
 | **Target Management** | Save, list, clear, and batch-run across all targets |
+| **Massive Scanning** | Bulk-import thousands of targets and scan them all at once via native list-file mode (`mass` / `module run mass`) |
 | **Alias System** | Create custom shortcuts per workspace |
 | **Proxy Support** | Global HTTP/HTTPS proxy with env injection |
 | **Resource Scripts** | Batch-run commands from a file |
@@ -160,7 +161,9 @@ python3 main.py
 | `module set <name>` | Activate a plugin (nmap, nuclei, etc.) |
 | `module unset` | Deactivate the current plugin |
 | `module run <target> [sub]` | Run the active plugin against a target |
-| `module run * [sub]` | Run against all saved targets sequentially |
+| `module run * [sub]` | Run against all saved targets (uses mass list-file mode when the plugin supports it) |
+| `module run mass [sub]` | MASSIVE scan — run the active plugin against ALL saved targets in a single command |
+| `mass [sub]` | Shortcut for `module run mass` |
 | `module info` | Show active module details + tool status |
 | `module show <name>` | Show the raw YAML content of a plugin |
 | `module create <name>` | Generate a custom plugin YAML template |
@@ -191,7 +194,10 @@ python3 main.py
 | Command | Description |
 |---|---|
 | `set target <value>` | Save a target (domain, IP, URL, CIDR) |
+| `set target @<file>` | Bulk-import many targets from a file |
+| `set targets <file>` | Alias for bulk-importing targets from a file |
 | `targets` | List all saved targets |
+| `targets import <file> [--clear]` | Bulk-import targets (one per line, `#` = comment); `--clear` wipes existing first |
 | `targets clear` | Clear all saved targets |
 | `set proxy <url>` | Set global proxy (e.g. `http://127.0.0.1:8080`) |
 | `set proxy off` | Disable proxy |
@@ -666,6 +672,102 @@ Session logging writes all commands to a timestamped file in `logs/`:
 [poseidon][nmap]> module run
   Using last target: scanme.org
 ```
+
+---
+
+## Massive Scanning
+
+Scan a huge number of targets at once without running the tool once per target.
+
+### 1. Bulk-import targets from a file
+
+```bash
+# domains.txt — one target per line, '#' lines are ignored
+example.com
+scanme.org
+gov.go.id
+10.10.10.0/24
+
+[poseidon][]> targets import domains.txt
+  Imported 4 targets from domains.txt (appended to existing).
+
+[poseidon][]> set target @domains.txt    # same thing, shorthand
+[poseidon][]> set targets domains.txt    # also works
+
+# Replace existing targets instead of appending
+[poseidon][]> targets import domains.txt --clear
+```
+
+### 2. Run a MASSIVE scan
+
+```bash
+[poseidon][]> module set subfinder
+[poseidon][subfinder]> module run mass
+  =======================================================
+  MASSIVE SCAN [subfinder] — 4 targets
+  Targets file: workspaces/default/targets.txt
+  =======================================================
+  [subfinder] Running: subfinder -dL workspaces/default/targets.txt -o workspaces/default/output/subfinder_mass_20260811_201259.txt
+```
+
+Plugins with native mass support declare a `mass_cmd` that reads the targets file:
+
+```yaml
+# plugins/subfinder.yaml
+mass_cmd: subfinder -dL {targets_file} -o {output}
+```
+
+| Plugin | mass command |
+|---|---|
+| subfinder | `subfinder -dL {targets_file} -o {output}` |
+| dnsx | `dnsx -l {targets_file} -a -o {output}` |
+| amass | `amass enum -df {targets_file} -o {output}` |
+| findomain | `findomain -f {targets_file} -u {output}` |
+| httpx | `httpx -l {targets_file} -sc -cl -title -o {output}` |
+| nuclei | `nuclei -l {targets_file} -o {output}` |
+| masscan | `masscan -iL {targets_file} -p1-65535 --rate 1000 -oJ {output}` |
+| nmap | `nmap -sV -sC -iL {targets_file} -oN {output}` |
+| naabu | `naabu -list {targets_file} -o {output}` |
+| massdns | `cat {targets_file} \| massdns -r /etc/resolv.conf -t A -o S -w {output}` |
+| puredns | `puredns resolve {targets_file} -o {output}` |
+| katana | `katana -list {targets_file} -o {output}` |
+| gau | `cat {targets_file} \| gau -o {output}` |
+| waybackurls | `cat {targets_file} \| waybackurls -o {output}` |
+| httprobe | `cat {targets_file} \| httprobe -o {output}` |
+| hakrawler | `cat {targets_file} \| hakrawler -o {output}` |
+| dalfox | `dalfox file {targets_file} -o {output}` |
+| wafw00f | `wafw00f -i {targets_file} -o {output}` |
+| whatweb | `whatweb -i {targets_file} --log-json={output}` |
+| dirsearch | `dirsearch -l {targets_file} -o {output}` |
+| mapcidr | `mapcidr -cl {targets_file} -o {output}` |
+| asnmap | `asnmap -i {targets_file} -o {output}` |
+| rustscan | `rustscan -a {targets} -o {output}` |
+| zmap | `sudo zmap {targets} -p 80 -o {output}` |
+| aquatone | `aquatone -urls {targets_file} -out {output}` |
+| gowitness | `gowitness file -f {targets_file} --destination {output}` |
+| crlfuzz | `crlfuzz -l {targets_file} -o {output}` |
+| openredirex | `openredirex -l {targets_file} -o {output}` |
+
+### 3. Fallback behaviour
+
+Plugins without a `mass_cmd` automatically fall back to sequential per-target runs:
+
+```bash
+[poseidon][wpscan]> module run mass
+  Plugin 'wpscan' has no native mass support.
+  Falling back to sequential runs against 4 targets...
+```
+
+`module run *` also prefers mass mode automatically whenever the active plugin has a `mass_cmd`.
+
+### New command variables
+
+| Variable | Description |
+|---|---|
+| `{targets_file}` | Path to `workspaces/<ws>/targets.txt` containing all saved targets (one per line) |
+| `{targets}` | All saved targets joined with spaces |
+
+Mass scan output is written to `workspaces/<ws>/output/<tool>_mass_<timestamp>.txt`.
 
 ---
 

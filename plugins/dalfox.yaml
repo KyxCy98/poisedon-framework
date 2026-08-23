@@ -3,6 +3,7 @@ description: Fast parameter-based XSS scanner
 author: hahwul
 category: web
 default_cmd: dalfox url {target} -o {output}
+mass_cmd: dalfox file {targets_file} -o {output}
 commands:
   file: dalfox file {target} -o {output}
   pipeline: dalfox pipe -o {output}

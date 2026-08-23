@@ -3,6 +3,7 @@ description: Fast single-packet network scanner
 author: zmap
 category: scanning
 default_cmd: sudo zmap -p 80 {target} -o {output}
+mass_cmd: sudo zmap {targets} -p 80 -o {output}
 commands:
   '443': sudo zmap -p 443 {target} -o {output}
   range: sudo zmap -p {extra} {target} -o {output}

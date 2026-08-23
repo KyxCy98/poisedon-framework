@@ -3,6 +3,7 @@ description: Network discovery and security scanning
 author: nmap
 category: scanning
 default_cmd: nmap -sV -sC -oN {output} {target}
+mass_cmd: nmap -sV -sC -iL {targets_file} -oN {output}
 commands:
   quick: nmap -T4 -F -oN {output} {target}
   full: nmap -p- -sV -sC -oN {output} {target}
