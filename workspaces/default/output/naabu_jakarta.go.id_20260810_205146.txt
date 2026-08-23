@@ -1,2 +1,0 @@
-jakarta.go.id:443
-jakarta.go.id:80
