@@ -3,6 +3,7 @@ description: Web screenshot and visual inspection tool
 author: michenriksen
 category: web
 default_cmd: aquatone -urls <(echo {target}) -out {output}
+mass_cmd: aquatone -urls {targets_file} -out {output}
 commands:
   file: aquatone -urls {target} -out {output}
   chrome: aquatone -urls <(echo {target}) -chrome-path /usr/bin/chromium -out {output}

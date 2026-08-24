@@ -3,6 +3,7 @@ description: Mass IP port scanner for large networks
 author: robertdavidgraham
 category: scanning
 default_cmd: masscan {target} -p1-65535 --rate 1000 -oJ {output}
+mass_cmd: masscan -iL {targets_file} -p1-65535 --rate 1000 -oJ {output}
 commands:
   top: masscan {target} --top-ports 1000 --rate 1000
   fast: masscan {target} -p80,443,8080,8443 --rate 10000

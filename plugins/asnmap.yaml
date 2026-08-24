@@ -7,6 +7,7 @@ tools:
 install:
   go: go install -v github.com/projectdiscovery/asnmap/cmd/asnmap@latest
 default_cmd: asnmap -d {target} -o {output}
+mass_cmd: asnmap -i {targets_file} -o {output}
 commands:
   asn: asnmap -a {target} -o {output}
   ip: asnmap -i {target} -o {output}

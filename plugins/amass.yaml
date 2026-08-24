@@ -3,6 +3,7 @@ description: In-depth attack surface mapping and asset discovery
 author: owasp
 category: recon
 default_cmd: amass enum -d {target} -o {output}
+mass_cmd: amass enum -df {targets_file} -o {output}
 commands:
   passive: amass enum -passive -d {target}
   active: amass enum -active -d {target} -o {output}

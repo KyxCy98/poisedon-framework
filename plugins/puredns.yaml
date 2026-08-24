@@ -3,6 +3,7 @@ description: Fast domain resolver and bruteforcer
 author: d3mondev
 category: recon
 default_cmd: puredns resolve {target} -o {output}
+mass_cmd: puredns resolve {targets_file} -o {output}
 commands:
   bruteforce: puredns bruteforce /usr/share/wordlists/subdomains.txt {target} -o {output}
   wildcard: puredns resolve {target} --wildcard-batch -o {output}

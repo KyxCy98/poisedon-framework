@@ -3,6 +3,7 @@ description: Web screenshot utility with Chrome headless
 author: sensepost
 category: web
 default_cmd: gowitness single {target} --destination {output}
+mass_cmd: gowitness file -f {targets_file} --destination {output}
 commands:
   file: gowitness file -f {target} --destination {output}
   scan: gowitness scan --destination {output}

@@ -3,6 +3,7 @@ description: Advanced web path scanner
 author: maurosoria
 category: fuzzing
 default_cmd: dirsearch -u {target} -o {output}
+mass_cmd: dirsearch -l {targets_file} -o {output}
 commands:
   ext: dirsearch -u {target} -e php,asp,js -o {output}
   recursive: dirsearch -u {target} -r -o {output}

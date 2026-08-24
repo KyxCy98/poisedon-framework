@@ -3,6 +3,7 @@ description: Get all URLs from multiple sources
 author: lc
 category: web
 default_cmd: gau {target}
+mass_cmd: cat {targets_file} | gau -o {output}
 commands:
   providers: gau --providers wayback,otx,commoncrawl {target}
   subs: gau --subs {target}

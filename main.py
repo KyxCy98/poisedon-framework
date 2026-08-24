@@ -1,7 +1,11 @@
 import random
-from utils import spin, banner, clear
+from utils import spin, banner, clear, startup
 from utils.messages import color, c
-from system import inputdata
+from system import inputdata, directoryvalidate
+
+#
+# STARTUP MESSAGE. YOU CAN CUSTOM IT IF YOU WANT:)
+#
 
 STARTUP_MSGS = [
     "212 plugins loaded. She still hasn't texted back.",
@@ -17,7 +21,13 @@ def main():
     spin("Loading Poseidon Framework...")
     clear()
     banner()
+    startup()
     print(f"  {color(random.choice(STARTUP_MSGS), c.green)}\n")
+    directoryvalidate("plugins").__v__()
+    directoryvalidate("system").__v__()
+    directoryvalidate("utils").__v__()
+    directoryvalidate("module").__v__()
+    directoryvalidate("")
     inputdata()
 
 if __name__ == "__main__":

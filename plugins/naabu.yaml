@@ -3,6 +3,7 @@ description: Fast port scanner focused on accuracy
 author: projectdiscovery
 category: scanning
 default_cmd: naabu -host {target} -o {output}
+mass_cmd: naabu -list {targets_file} -o {output}
 commands:
   top100: naabu -host {target} -top-ports 100 -o {output}
   full: naabu -host {target} -p - -o {output}

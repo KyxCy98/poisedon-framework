@@ -3,6 +3,7 @@ description: Fast and multi-purpose DNS toolkit
 author: projectdiscovery
 category: recon
 default_cmd: dnsx -d {target} -a
+mass_cmd: dnsx -l {targets_file} -a -o {output}
 commands:
   a: dnsx -d {target} -a
   aaaa: dnsx -d {target} -aaaa

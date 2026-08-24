@@ -3,6 +3,7 @@ description: Fast vulnerability scanner based on YAML templates
 author: projectdiscovery
 category: web
 default_cmd: nuclei -u {target} -o {output}
+mass_cmd: nuclei -l {targets_file} -o {output}
 commands:
   critical: nuclei -u {target} -s critical -o {output}
   high: nuclei -u {target} -s high -o {output}

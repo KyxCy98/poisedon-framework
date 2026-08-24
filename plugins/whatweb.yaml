@@ -3,6 +3,7 @@ description: Next-generation web scanner identifying technologies
 author: urbanadventurer
 category: web
 default_cmd: whatweb -v {target}
+mass_cmd: whatweb -i {targets_file} --log-json={output}
 commands:
   quick: whatweb --color=never {target}
   aggressive: whatweb -a 3 {target}

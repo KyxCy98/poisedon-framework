@@ -7,5 +7,6 @@ tools:
 install:
   go: go install github.com/devanshbatham/openredirex@latest
 default_cmd: openredirex -u {target} -o {output}
+mass_cmd: openredirex -l {targets_file} -o {output}
 commands:
   payl: openredirex -u {target} -p /path/to/payloads.txt -o {output}

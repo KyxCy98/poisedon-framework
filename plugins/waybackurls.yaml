@@ -3,6 +3,7 @@ description: Fetch archived URLs from Wayback Machine
 author: tomnomnom
 category: web
 default_cmd: echo {target} | waybackurls
+mass_cmd: cat {targets_file} | waybackurls -o {output}
 commands: {}
 tools:
 - waybackurls

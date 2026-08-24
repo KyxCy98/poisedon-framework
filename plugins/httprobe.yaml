@@ -3,6 +3,7 @@ description: Probe for working HTTP/HTTPS servers
 author: tomnomnom
 category: web
 default_cmd: echo {target} | httprobe
+mass_cmd: cat {targets_file} | httprobe -o {output}
 commands:
   prefer: echo {target} | httprobe --prefer-https
   timeout: echo {target} | httprobe -t 5000
